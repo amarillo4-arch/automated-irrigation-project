@@ -46,7 +46,7 @@
 .profile-page-hero:before{content:"";position:absolute;left:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:rgba(33,134,83,.06)}
 .developer-profile-button{width:100%;margin-top:14px;background:linear-gradient(135deg,#176b45,#218653);border-color:#176b45;box-shadow:0 8px 18px rgba(23,107,69,.16)}
 .developer-profile-button:hover:not(:disabled){background:linear-gradient(135deg,#125838,#176b45)}
-.proposal-open-button{display:block;width:100%;margin-top:10px}
+.proposal-open-button{display:block;width:100%;margin-top:10px;padding:10px 14px;border-radius:9px;font-weight:600;text-align:center;text-decoration:none}
 .developer-modal{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:24px;background:rgba(18,62,43,.72);backdrop-filter:blur(8px)}
 .developer-modal.open{display:grid}
 .developer-modal-card{width:min(920px,100%);max-height:calc(100vh - 48px);overflow:auto;position:relative;border:1px solid rgba(255,255,255,.55);border-radius:20px;padding:24px;background:#fff;box-shadow:0 24px 70px rgba(12,45,29,.28)}
@@ -1329,7 +1329,7 @@ tbody tr:hover{background:#f8fbf8}
         <span>The Developer</span>
       </button>
       <button class="btn-outline proposal-open-button" type="button" onclick="window.location.href='ms-powerpoint:ofe|u|file:///C:/Users/ACER/OneDrive/Documents/akong%20ag%20se_send%20sa%20LMS/Automated_Irrigation_Proposal.pptx'">Ready to Present</button>
-      <button class="btn-outline proposal-open-button" type="button" onclick="window.open('Automated_Irrigation_Written_Proposal.pdf','_blank','noopener')">Open Written Proposal</button>
+      <a class="btn-outline proposal-open-button" href="./Automated_Irrigation_Written_Proposal.pdf" target="_blank" rel="noopener noreferrer">Open Written Proposal</a>
     </aside>
     </div>
   </div>
