@@ -1290,7 +1290,7 @@ tbody tr:hover{background:#f8fbf8}
     <div class="auth-main">
     <form id="loginForm">
       <h2>Sign in</h2>
-      <p>Sign in to manage the school garden irrigation system.</p>
+      <p>Sign in to access your garden data from any device.</p>
       <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required maxlength="160" placeholder="you@example.com"></div>
       <div class="field"><label for="loginPassword">Password</label><div class="password-row"><input id="loginPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Enter your password"><button class="password-toggle" type="button" aria-label="Show password" aria-controls="loginPassword" aria-pressed="false" onclick="togglePassword('loginPassword',this)"><svg class="icon eye-open" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><svg class="icon eye-closed hidden" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c5.5 0 9.5 7 9.5 7a15 15 0 0 1-3.1 3.8"/><path d="M6.6 6.6C4.1 8.3 2.5 12 2.5 12s4 7 9.5 7a10 10 0 0 0 3.2-.5"/></svg></button></div></div>
       <div class="controls"><button type="submit">Sign in</button></div>
@@ -1298,11 +1298,12 @@ tbody tr:hover{background:#f8fbf8}
       <div class="demo-divider"><span>or explore without an account</span></div>
       <button class="demo-workspace-button" type="button" onclick="startDemoWorkspace()">Explore demo workspace</button>
       <p class="demo-workspace-note">Demo edits are kept separately on this device.</p>
+      <p class="auth-notice" id="supabaseSetupNotice">Cloud sign-in is unavailable. Check your internet connection and reload.</p>
       <div class="auth-switch">New to GreenFlow? <button type="button" onclick="showAuthForm('signup')">Create an account</button></div>
     </form>
     <form id="signupForm" class="hidden">
       <h2>Create account</h2>
-      <p>Register an account to use this browser-based prototype.</p>
+      <p>Create an account to access your garden data across devices.</p>
       <div class="field"><label for="signupName">Full name</label><input id="signupName" autocomplete="name" required maxlength="80" placeholder="Your name"></div>
       <div class="field"><label for="signupEmail">Email address</label><input id="signupEmail" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com"></div>
       <div class="field"><label for="signupPassword">Password</label><div class="password-row"><input id="signupPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="At least 8 characters" oninput="updatePasswordStrength(this.value)"></div><meter class="password-meter" id="passwordStrength" min="0" max="5" value="0" aria-label="Password strength"></meter><span id="passwordStrengthText" class="password-strength">Use 8 or more characters; a longer password is safer.</span></div>
@@ -1403,7 +1404,6 @@ tbody tr:hover{background:#f8fbf8}
         <button data-page="irrigation"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3s7 7.3 7 12a7 7 0 0 1-14 0c0-4.7 7-12 7-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg><span>Irrigation Control</span></button>
         <button data-page="history"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Watering History</span></button>
         <button data-page="reports"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19.5h16"/><rect x="6" y="11" width="3" height="6" rx=".5"/><rect x="11" y="7" width="3" height="10" rx=".5"/><rect x="16" y="4" width="3" height="13" rx=".5"/></svg><span>Reports</span></button>
-        <button id="developerNav" data-page="developer" class="hidden"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M17.5 3.5v4m-2-2h4"/></svg><span>Developer Accounts</span></button>
       </nav>
     </header>
 
@@ -1414,7 +1414,7 @@ tbody tr:hover{background:#f8fbf8}
         <div class="grid">
           <div class="card"><div class="metric-label">Soil moisture <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s7 7.3 7 12a7 7 0 0 1-14 0c0-4.7 7-12 7-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg></span></div><div class="metric" id="dashMoisture">55%</div><div class="bar" id="dashMoistureBar" role="progressbar" aria-label="Simulated soil moisture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><span id="dashBar"></span></div><span class="status" id="dashSoilStatus">Moderate</span><p class="metric-foot">Simulated reading</p></div>
           <div class="card"><div class="metric-label">Pump status <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9h12v11M9 9V5h6v4M9 13h6"/><path d="M12 13v4m-2-2 2 2 2-2"/></svg></span></div><div class="metric" id="dashPump">OFF</div><span class="status neutral" id="dashPumpBadge">Standby</span><p class="metric-foot" id="dashPumpNote">No watering currently simulated</p></div>
-          <div class="card"><div class="metric-label">Vegetable types <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4c-8 0-13 3.5-13 9a5 5 0 0 0 5 5c5.5 0 8-6 8-14Z"/><path d="M4 21c3-5 6-8 11-11"/></svg></span></div><div class="metric" id="dashPlantCount">3</div><p class="metric-foot">Managed in this browser</p></div>
+          <div class="card"><div class="metric-label">Vegetable types <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4c-8 0-13 3.5-13 9a5 5 0 0 0 5 5c5.5 0 8-6 8-14Z"/><path d="M4 21c3-5 6-8 11-11"/></svg></span></div><div class="metric" id="dashPlantCount">3</div><p class="metric-foot">Managed in this garden</p></div>
           <div class="card"><div class="metric-label">Watering starts <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/><path d="M8 13h3m-3 3h6"/></svg></span></div><div class="metric" id="dashEvents">0</div><p class="metric-foot">Saved event history</p></div>
         </div>
         <div class="grid-2" style="margin-top:16px">
@@ -1456,38 +1456,17 @@ tbody tr:hover{background:#f8fbf8}
         </div>
         <div class="grid-2" style="margin-top:16px">
           <div class="card"><h4>Recent simulated moisture readings</h4><p class="muted">A small visual record of recent moisture values captured during this browser session.</p><div class="chart" id="moistureChart" role="img" aria-label="Recent simulated moisture readings"></div><p class="muted">No sensor data is collected from real soil.</p></div>
-          <div class="card"><h4>System summary</h4><div class="toggle-line"><div><strong>Project location</strong><p>Configured project site</p></div><span class="small" id="reportLocation">The Developer</span></div><div class="toggle-line"><div><strong>Pump stops</strong><p>Recorded simulation stops</p></div><span class="small" id="reportStops">0</span></div><div class="toggle-line"><div><strong>Last recorded activity</strong><p id="reportLastEvent">No activity recorded</p></div></div><div class="toggle-line"><div><strong>System type</strong><p>Browser-based simulation</p></div><span class="small">Web app</span></div><div class="toggle-line"><div><strong>Data storage</strong><p>Saved locally in this browser</p></div><span class="small">Local</span></div><div class="toggle-line"><div><strong>Physical hardware</strong><p>Not connected</p></div><span class="status warn">Demo</span></div></div>
+          <div class="card"><h4>System summary</h4><div class="toggle-line"><div><strong>Project location</strong><p>Configured project site</p></div><span class="small" id="reportLocation">The Developer</span></div><div class="toggle-line"><div><strong>Pump stops</strong><p>Recorded simulation stops</p></div><span class="small" id="reportStops">0</span></div><div class="toggle-line"><div><strong>Last recorded activity</strong><p id="reportLastEvent">No activity recorded</p></div></div><div class="toggle-line"><div><strong>System type</strong><p>Browser-based simulation</p></div><span class="small">Web app</span></div><div class="toggle-line"><div><strong>Data storage</strong><p>Cloud for accounts; local for demo</p></div><span class="small">Supabase</span></div><div class="toggle-line"><div><strong>Physical hardware</strong><p>Not connected</p></div><span class="status warn">Demo</span></div></div>
         </div>
       </section>
 
       <section class="page" id="page-settings">
-        <div class="page-head"><div><h3>System settings</h3><p>Manage project information, demo behavior, and local data.</p></div></div>
+        <div class="page-head"><div><h3>System settings</h3><p>Manage project information, demo behavior, and saved garden data.</p></div></div>
         <div class="grid-2">
           <div class="card"><h4>Project information</h4><form id="projectForm"><div class="field"><label for="projectName">System name</label><input id="projectName" maxlength="100" value="Automated Irrigation Management System"></div><div class="field" style="margin-top:13px"><label for="projectLocation">Project location</label><input id="projectLocation" maxlength="160" value="The Developer"></div><div class="controls"><button type="submit">Save project information</button></div></form></div>
-          <div class="card"><h4>Demo options</h4><div class="toggle-line"><div><strong>Automatic moisture increase</strong><p>When simulated pump is ON, moisture gradually rises.</p></div><label class="switch"><input id="autoIncrease" type="checkbox" checked><span class="slider"></span></label></div>          <div class="toggle-line"><div><strong>Dry-soil alarm sound</strong><p>Repeat a siren continuously while simulated soil remains dry.</p></div><label class="switch"><input id="dryAlarmEnabled" type="checkbox" checked><span class="slider"></span></label></div><div class="toggle-line"><div><strong>Keep data between visits</strong><p>Save plant records, settings, and history in this browser.</p></div><span class="status">Enabled</span></div><div class="controls"><button class="btn-outline" onclick="testDryAlarm()">Test alarm sound</button><button class="btn-outline" onclick="downloadBackup()">Export backup JSON</button><button class="btn-danger" onclick="resetAll()">Reset all demo data</button></div><p class="muted">Reset removes the locally saved demo records in this browser. Export a backup first if you need them.</p></div>
+          <div class="card"><h4>Demo options</h4><div class="toggle-line"><div><strong>Automatic moisture increase</strong><p>When simulated pump is ON, moisture gradually rises.</p></div><label class="switch"><input id="autoIncrease" type="checkbox" checked><span class="slider"></span></label></div>          <div class="toggle-line"><div><strong>Dry-soil alarm sound</strong><p>Repeat a siren continuously while simulated soil remains dry.</p></div><label class="switch"><input id="dryAlarmEnabled" type="checkbox" checked><span class="slider"></span></label></div><div class="toggle-line"><div><strong>Data persistence</strong><p>Signed-in garden data syncs online; demo changes stay in this browser.</p></div><span class="status">Enabled</span></div><div class="controls"><button class="btn-outline" onclick="testDryAlarm()">Test alarm sound</button><button class="btn-outline" onclick="downloadBackup()">Export backup JSON</button><button class="btn-danger" onclick="resetAll()">Reset garden data</button></div><p class="muted">Reset removes all garden records from the current account, or demo records from this browser. Export a backup first if you need them.</p></div>
         </div>
-        <div class="notice"><strong>Privacy and limitations:</strong> Garden records are separated by signed-in account in this browser. They are still stored unencrypted on this device, so someone with access to this browser profile or its storage can view or change them. This prototype has no server-side authentication or database; do not use it to store sensitive personal information.</div>
-      </section>
-
-      <section class="page" id="page-developer">
-        <div class="page-head">
-          <div><h3>Created accounts</h3><p>Developer-only list of accounts registered on this browser.</p></div>
-        </div>
-        <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px">
-          <div class="card"><div class="metric-label">Total accounts</div><div class="metric" id="developerAccountCount">0</div></div>
-          <div class="card"><div class="metric-label">Regular users</div><div class="metric" id="developerUserCount">0</div></div>
-        </div>
-        <div class="card">
-          <h4>Account directory</h4>
-          <div class="section-row"><input class="search" id="developerAccountSearch" type="search" aria-label="Search accounts" placeholder="Search by name or email..." oninput="renderDeveloperAccounts()"></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Name</th><th>Email</th><th>Account type</th><th>Actions</th></tr></thead>
-              <tbody id="developerAccountRows"></tbody>
-            </table>
-          </div>
-          <div class="empty hidden" id="developerAccountsEmpty">No accounts have been created.</div>
-        </div>
+        <div class="notice"><strong>Privacy and limitations:</strong> Signed-in garden data is stored in Supabase and protected by per-user access policies; demo data stays in this browser. Use a unique password and do not store sensitive personal information in this prototype.</div>
       </section>
 
     </main>
@@ -1495,12 +1474,28 @@ tbody tr:hover{background:#f8fbf8}
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const STORAGE_KEY = "greenflow_irrigation_v1";
-const AUTH_STORAGE_KEY = "greenflow_accounts_v1";
-const AUTH_SESSION_KEY = "greenflow_signed_in_email";
 const DEMO_STORAGE_KEY = "greenflow_demo_workspace_v1";
-const PASSWORD_ITERATIONS = 150000;
+const SUPABASE_URL = "https://theszywtulehmgqaoiao.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Gjj09iHF_odA7eoCLDvIFA_0sc4sUIM";
+let supabaseClient = null;
+let supabaseInitError = null;
+try {
+  if (window.supabase) {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+} catch (error) {
+  supabaseInitError = error;
+  console.error("Supabase configuration failed:", error);
+}
+const supabaseSetupNotice = document.getElementById("supabaseSetupNotice");
+supabaseSetupNotice.classList.toggle("hidden", Boolean(supabaseClient));
+if (!window.supabase) {
+  supabaseSetupNotice.textContent = "Supabase library failed to load. Check your internet connection and reload.";
+} else if (supabaseInitError) {
+  supabaseSetupNotice.textContent = "Supabase configuration error: " + supabaseInitError.message;
+}
 const defaultState = {
   moisture:55, automatic:true, pump:false, dry:35, target:60, autoIncrease:true, dryAlarmEnabled:true, moistureSamples:[55],
   plants:[
@@ -1520,42 +1515,10 @@ let isDemoWorkspace = false;
 let dryAlarmWasActive=false;
 let audioContext=null;
 let dryAlarmTimer=null;
+let saveTimer=null;
+let pendingCloudSave=null;
+let cloudSaveChain=Promise.resolve();
 function clone(obj){return JSON.parse(JSON.stringify(obj))}
-function readAccounts(){
-  const raw=localStorage.getItem(AUTH_STORAGE_KEY);
-  if(!raw)return [];
-  const accounts=JSON.parse(raw);
-  if(!Array.isArray(accounts))throw new Error("Saved account data is invalid.");
-  let changed=false;
-  if(accounts.length){
-    if(!accounts.some(account=>account.role==="developer")){
-      accounts[0].role="developer";
-      changed=true;
-    }
-    accounts.forEach(account=>{
-      if(!account.role){account.role="user";changed=true}
-      if(!account.accountId){account.accountId=createAccountId();changed=true}
-    });
-  }
-  if(changed)localStorage.setItem(AUTH_STORAGE_KEY,JSON.stringify(accounts));
-  return accounts;
-}
-function saveAccounts(accounts){localStorage.setItem(AUTH_STORAGE_KEY,JSON.stringify(accounts))}
-function bytesToBase64(bytes){return btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(""))}
-function base64ToBytes(value){return Uint8Array.from(atob(value),c=>c.charCodeAt(0))}
-function createAccountId(){return bytesToBase64(crypto.getRandomValues(new Uint8Array(16))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
-async function hashPassword(password,salt){
-  if(!window.crypto?.subtle)throw new Error("Secure password hashing is unavailable in this browser. Open this page through HTTPS or localhost.");
-  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveBits"]);
-  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:PASSWORD_ITERATIONS,hash:"SHA-256"},key,256);
-  return new Uint8Array(bits);
-}
-function sameBytes(a,b){
-  if(a.length!==b.length)return false;
-  let difference=0;
-  for(let i=0;i<a.length;i++)difference|=a[i]^b[i];
-  return difference===0;
-}
 function showAuthForm(mode){
   const signup=mode==="signup";
   document.getElementById("loginForm").classList.toggle("hidden",signup);
@@ -1613,32 +1576,28 @@ function normalizeState(saved){
     dryAlarmEnabled:typeof saved.dryAlarmEnabled==="boolean"?saved.dryAlarmEnabled:true,
     moistureSamples:Array.isArray(saved.moistureSamples)?saved.moistureSamples.filter(v=>Number.isFinite(v)&&v>=0&&v<=100).slice(-12):(Number.isFinite(saved.moisture)?[saved.moisture]:[55])};
 }
-function startSession(account,persist=true){
+async function startSession(user){
+  if(!supabaseClient)throw new Error("Cloud sign-in is not configured. Reload the page and try again.");
+  const errorId=document.getElementById("signupForm").classList.contains("hidden")?"loginError":"signupError";
   let accountState;
   try{
-    migrateLegacyState();
-    accountState=loadState(account);
+    const {data,error}=await supabaseClient.from("garden_states").select("state").eq("user_id",user.id).maybeSingle();
+    if(error)throw error;
+    accountState=data?normalizeState(data.state):clone(defaultState);
   }catch(error){
-    const errorId=document.getElementById("signupForm").classList.contains("hidden")?"loginError":"signupError";
-    setAuthError(errorId,"Unable to load this account's private garden data. Check browser storage and try again.");
+    console.error("Could not load cloud garden data:",error);
+    setAuthError(errorId,"Unable to load your cloud garden data. Check the garden_states table, its access policies, and your connection.");
     return false;
   }
-  if(persist){
-    try{sessionStorage.setItem(AUTH_SESSION_KEY,account.accountId)}
-    catch(e){
-      const errorId=document.getElementById("signupForm").classList.contains("hidden")?"loginError":"signupError";
-      setAuthError(errorId,"Browser session storage is unavailable. Check your browser settings.");return false
-    }
-  }
-  currentUser=account;
+  const name=user.user_metadata?.full_name||user.email||"User";
+  currentUser={id:user.id,name,email:user.email||""};
   isDemoWorkspace=false;
   state=accountState;
   moistureSamples=state.moistureSamples;
   document.querySelector(".account-label").textContent="Signed in";
-  document.getElementById("signedInName").textContent=account.name;
-  document.getElementById("signedInAvatar").textContent=account.name.trim().charAt(0).toUpperCase()||"?";
-  document.getElementById("signedInStatusText").textContent=account.role==="developer"?"Administrator":"User";
-  document.getElementById("developerNav").classList.toggle("hidden",account.role!=="developer");
+  document.getElementById("signedInName").textContent=name;
+  document.getElementById("signedInAvatar").textContent=name.trim().charAt(0).toUpperCase()||"?";
+  document.getElementById("signedInStatusText").textContent="User";
   document.getElementById("authGate").classList.add("hidden");
   document.getElementById("appShell").classList.add("is-authenticated");
   init();
@@ -1661,16 +1620,23 @@ function startDemoWorkspace(){
   document.getElementById("signedInName").textContent="Guest";
   document.getElementById("signedInAvatar").textContent="G";
   document.getElementById("signedInStatusText").textContent="Saved on this device";
-  document.getElementById("developerNav").classList.add("hidden");
   document.getElementById("authGate").classList.add("hidden");
   document.getElementById("appShell").classList.add("is-authenticated");
   init();
   showToast("Demo workspace opened. Changes are saved separately on this device.");
 }
-function logout(){
-  let logoutError="";
-  try{sessionStorage.removeItem(AUTH_SESSION_KEY)}
-  catch(e){logoutError="Could not clear the saved sign-in session."}
+async function logout(){
+  try{
+    await flushCloudSave();
+    if(currentUser){
+      const {error}=await supabaseClient.auth.signOut();
+      if(error)throw error;
+    }
+  }catch(error){
+    console.error("Could not sign out cleanly:",error);
+    setAuthError("loginError","Could not complete sign-out or sync your latest changes. Check your connection and try again.");
+    return;
+  }
   currentUser=null;
   isDemoWorkspace=false;
   clearInterval(irrigationTimer);irrigationTimer=null;
@@ -1693,13 +1659,11 @@ function logout(){
   document.getElementById("signedInAvatar").textContent="?";
   document.getElementById("signedInStatusText").textContent="Active session";
   render();
-  document.getElementById("developerNav").classList.add("hidden");
   document.getElementById("appShell").classList.remove("is-authenticated");
   document.getElementById("authGate").classList.remove("hidden");
   document.getElementById("loginForm").reset();
   document.getElementById("signupForm").reset();
   showAuthForm("login");
-  if(logoutError)setAuthError("loginError",logoutError);
 }
 document.getElementById("loginForm").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -1709,13 +1673,14 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
   const email=document.getElementById("loginEmail").value.trim().toLowerCase();
   const password=document.getElementById("loginPassword").value;
   try{
-    const account=readAccounts().find(a=>a.email===email);
-    if(!account){setAuthError("loginError","Invalid email or password. If you are new, create an account first.");return}
-    const actual=await hashPassword(password,base64ToBytes(account.salt));
-    if(!sameBytes(actual,base64ToBytes(account.passwordHash))){setAuthError("loginError","Invalid email or password.");return}
-    startSession(account);
+    if(!supabaseClient)throw new Error("Cloud sign-in is unavailable. Check your internet connection and reload.");
+    const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    if(!data.user)throw new Error("Sign-in succeeded but no user was returned.");
+    await startSession(data.user);
   }catch(error){
-    setAuthError("loginError",error.message==="Saved account data is invalid."?error.message:"Unable to sign in. Check browser storage and try again.");
+    console.error("Sign-in failed:",error);
+    setAuthError("loginError",error.message||"Unable to sign in. Check your connection and try again.");
   }finally{
     submitButton.disabled=false;
   }
@@ -1732,122 +1697,95 @@ document.getElementById("signupForm").addEventListener("submit",async e=>{
   const submitButton=e.submitter||e.currentTarget.querySelector('button[type="submit"]');
   submitButton.disabled=true;
   try{
-    const accounts=readAccounts();
-    if(accounts.some(a=>a.email===email)){setAuthError("signupError","An account with this email already exists.");return}
-    const salt=crypto.getRandomValues(new Uint8Array(16));
-    const passwordHash=await hashPassword(password,salt);
-    const account={accountId:createAccountId(),name,email,role:accounts.length===0?"developer":"user",salt:bytesToBase64(salt),passwordHash:bytesToBase64(passwordHash)};
-    accounts.push(account);
-    saveAccounts(accounts);
-    if(startSession(account))showToast("Account created and signed in.");
+    if(!supabaseClient)throw new Error("Cloud sign-in is unavailable. Check your internet connection and reload.");
+    const {data,error}=await supabaseClient.auth.signUp({
+      email,
+      password,
+      options:{data:{full_name:name}}
+    });
+    if(error)throw error;
+    if(!data.session||!data.user){
+      setAuthError("signupError","Account created. Check your email to confirm it, then sign in.");
+      return;
+    }
+    if(await startSession(data.user))showToast("Account created and signed in.");
   }catch(error){
-    setAuthError("signupError",error.message.includes("Secure password hashing")?error.message:"Unable to create an account. Check browser storage and try again.");
+    console.error("Account creation failed:",error);
+    setAuthError("signupError",error.message||"Unable to create an account. Check your connection and try again.");
   }finally{
     submitButton.disabled=false;
   }
 });
-function restoreSession(){
+async function restoreSession(){
+  if(!supabaseClient)return;
   try{
-    const accountId=sessionStorage.getItem(AUTH_SESSION_KEY);
-    if(!accountId)return;
-    const account=readAccounts().find(a=>a.accountId===accountId);
-    if(account)startSession(account,false);
-    else sessionStorage.removeItem(AUTH_SESSION_KEY);
+    const {data,error}=await supabaseClient.auth.getSession();
+    if(error)throw error;
+    if(data.session)await startSession(data.session.user);
   }catch(error){
-    setAuthError("loginError","Unable to restore the saved sign-in. Please sign in again.");
+    console.error("Could not restore Supabase session:",error);
+    setAuthError("loginError","Unable to restore your sign-in. Check your connection and sign in again.");
   }
 }
-function accountStorageKey(account){return STORAGE_KEY+"_"+account.accountId}
-function migrateLegacyState(){
-  const raw=localStorage.getItem(STORAGE_KEY);
-  if(raw===null)return;
-  const developer=readAccounts().find(account=>account.role==="developer");
-  if(!developer)return;
-  const key=accountStorageKey(developer);
-  if(localStorage.getItem(key)===null){
-    try{JSON.parse(raw)}
-    catch(error){return}
-    localStorage.setItem(key,raw);
-  }
-  localStorage.removeItem(STORAGE_KEY);
+async function writeCloudState(userId,snapshot){
+  const {error}=await supabaseClient.from("garden_states").upsert({
+    user_id:userId,
+    state:snapshot,
+    updated_at:new Date().toISOString()
+  },{onConflict:"user_id"});
+  if(error)throw error;
 }
-function loadState(account){
+async function drainCloudSave(){
+  if(!pendingCloudSave)return;
+  const pending=pendingCloudSave;
+  pendingCloudSave=null;
+  cloudSaveChain=cloudSaveChain.catch(()=>{}).then(()=>writeCloudState(pending.userId,pending.state));
   try{
-    const raw=localStorage.getItem(accountStorageKey(account));
-    if(!raw)return clone(defaultState);
-    return normalizeState(JSON.parse(raw));
-  }catch(e){return clone(defaultState)}
+    await cloudSaveChain;
+  }catch(error){
+    if(!pendingCloudSave)pendingCloudSave=pending;
+    console.error("Cloud garden save failed:",error);
+    showToast("Cloud save failed. Check your connection and Supabase access policies.");
+    throw error;
+  }
+}
+async function flushCloudSave(){
+  clearTimeout(saveTimer);
+  saveTimer=null;
+  await drainCloudSave();
+  await cloudSaveChain;
 }
 function saveState(){
   if(!currentUser&&!isDemoWorkspace)return;
-  const key=isDemoWorkspace?DEMO_STORAGE_KEY:accountStorageKey(currentUser);
-  try{localStorage.setItem(key,JSON.stringify(state))}
-  catch(e){showToast("Browser storage is unavailable; changes may not persist.")}
+  if(isDemoWorkspace){
+    try{localStorage.setItem(DEMO_STORAGE_KEY,JSON.stringify(state))}
+    catch(e){showToast("Browser storage is unavailable; changes may not persist.")}
+    return;
+  }
+  pendingCloudSave={userId:currentUser.id,state:clone(state)};
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>drainCloudSave().catch(()=>{}),400);
 }
+window.addEventListener("online",()=>{
+  if(currentUser&&pendingCloudSave)drainCloudSave().catch(()=>{});
+});
 function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function showToast(message){
   const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
 }
-function renderDeveloperAccounts(){
-  if(currentUser?.role!=="developer")return;
-  const accounts=readAccounts();
-  const query=(document.getElementById("developerAccountSearch").value||"").trim().toLowerCase();
-  const visibleAccounts=accounts.filter(account=>(account.name+" "+account.email).toLowerCase().includes(query));
-  document.getElementById("developerAccountCount").textContent=accounts.length;
-  document.getElementById("developerUserCount").textContent=accounts.filter(account=>account.role==="user").length;
-  document.getElementById("developerAccountRows").innerHTML=visibleAccounts.map(account=>{
-    const role=account.role==="developer"?"Developer":"Regular user";
-    const action=account.role==="user"?`<button class="btn-danger" type="button" data-delete-account="${esc(account.email)}">Delete</button>`:"—";
-    return `<tr><td><strong>${esc(account.name)}</strong></td><td>${esc(account.email)}</td><td><span class="status ${account.role==="developer"?"warn":"neutral"}">${role}</span></td><td>${action}</td></tr>`;
-  }).join("");
-  document.querySelectorAll("[data-delete-account]").forEach(button=>{
-    button.addEventListener("click",()=>deleteRegularAccount(button.dataset.deleteAccount));
-  });
-  const empty=document.getElementById("developerAccountsEmpty");
-  empty.textContent=accounts.length?"No accounts match your search.":"No accounts have been created.";
-  empty.classList.toggle("hidden",visibleAccounts.length>0);
-}
-function deleteRegularAccount(email){
-  if(currentUser?.role!=="developer"){
-    showToast("Only the developer account can remove users.");
-    return;
-  }
-  const accounts=readAccounts();
-  const account=accounts.find(item=>item.email===email);
-  if(!account||account.role!=="user")return;
-  if(!confirm(`Delete the regular user account for ${account.name} (${account.email})?`))return;
-  try{
-    saveAccounts(accounts.filter(item=>item.email!==email));
-    try{localStorage.removeItem(accountStorageKey(account))}
-    catch(error){
-      renderDeveloperAccounts();
-      showToast("Account deleted, but its local garden data could not be removed.");
-      return;
-    }
-    renderDeveloperAccounts();
-    showToast("Regular user account deleted.");
-  }catch{
-    showToast("Unable to delete the account. Check browser storage and try again.");
-  }
-}
 function navigate(page){
-  if(page==="developer"&&currentUser?.role!=="developer"){
-    showToast("This page is for the developer account only.");
-    return;
-  }
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
   document.querySelectorAll("[data-page]").forEach(b=>{
     const active=b.dataset.page===page;
     b.classList.toggle("active",active);
     if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
   });
-  const names={dashboard:"Dashboard",plants:"Vegetable Management",irrigation:"Irrigation Control",history:"Watering History",reports:"Reports",settings:"Settings",developer:"Developer Accounts"};
+  const names={dashboard:"Dashboard",plants:"Vegetable Management",irrigation:"Irrigation Control",history:"Watering History",reports:"Reports",settings:"Settings"};
   document.getElementById("topTitle").textContent=names[page]||"Dashboard";
   if(page==="plants")renderPlants();
   if(page==="history")renderHistory();
   if(page==="reports")renderReports();
-  if(page==="developer")renderDeveloperAccounts();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
@@ -2189,9 +2127,8 @@ document.getElementById("dryAlarmEnabled").addEventListener("change",e=>{
   showToast(state.dryAlarmEnabled?"Dry-soil alarm enabled.":"Dry-soil alarm disabled.");
 });
 function resetAll(){
-  if(!confirm("Reset all demo data, plants, settings, and history to the original defaults?"))return;
+  if(!confirm("Reset all plants, settings, and history for this garden to the original defaults?"))return;
   stopDryAlarm();
-  if(currentUser)localStorage.removeItem(accountStorageKey(currentUser));
   if(isDemoWorkspace)localStorage.removeItem(DEMO_STORAGE_KEY);
   state=clone(defaultState);moistureSamples=[state.moisture];
   dryAlarmWasActive=false;
@@ -2201,7 +2138,7 @@ function resetAll(){
   closePlantForm();
   document.querySelector(".brand h1").textContent=state.projectName;
   document.querySelector(".sidebar-note").innerHTML="<strong>Project location</strong><br>"+esc(state.projectLocation)+"<br><br><span>Prototype mode: readings and pump actions are simulated.</span>";
-  render();navigate("dashboard");showToast("All demo data has been reset.");
+  render();navigate("dashboard");showToast("Garden data has been reset.");
 }
 function tick(){
   if(state.pump&&state.autoIncrease){
