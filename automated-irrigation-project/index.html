@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Irrigation Management System</title>
+<style>
+:root{--green:#176b45;--green2:#218653;--pale:#e8f4eb;--bg:#f4f7f4;--ink:#203128;--muted:#68776e;--line:#dfe8e0;--white:#fff;--amber:#fff2d2;--red:#fde8e7;--shadow:0 5px 22px rgba(23,65,39,.06)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--green);color:white;font-weight:600}button:hover{filter:brightness(.95)}button:disabled{opacity:.5;cursor:not-allowed}.btn-light{background:#e8efe9;color:#234b35}.btn-danger{background:#b83c36}.btn-outline{background:white;color:var(--green);border:1px solid #cbd9ce}.layout{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{background:#123e2b;color:white;padding:22px 15px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;gap:11px;align-items:center;padding:0 8px}.brand-icon{font-size:27px}.brand h1{font-size:15px;margin:0 0 4px}.brand small{color:#c5ded0;font-size:11px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#d8e9df;text-align:left;padding:12px;border-radius:9px;font-weight:500}.nav button.active,.nav button:hover{background:#285940;color:white}.sidebar-note{margin-top:auto;font-size:12px;line-height:1.55;color:#c5ded0;background:#1b4b35;padding:13px;border-radius:10px}.main{min-width:0}.topbar{height:auto;min-height:75px;background:white;border-bottom:1px solid var(--line);padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:14px}.topbar h2{margin:0;font-size:20px}.topbar p{margin:5px 0 0;font-size:12px;color:var(--muted)}.demo-pill{font-size:12px;background:var(--amber);color:#805a12;padding:8px 11px;border-radius:20px;font-weight:700;white-space:nowrap}.content{max-width:1400px;margin:auto;padding:26px}.page{display:none}.page.active{display:block}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}.page-head h3{margin:0 0 7px;font-size:24px}.page-head p{margin:0;color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:var(--shadow);min-width:0}.card h4{margin:0 0 13px;font-size:15px}.metric-label{color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:8px}.metric{font-size:31px;font-weight:750;margin:12px 0 7px;letter-spacing:-.7px}.metric-foot{font-size:12px;color:var(--muted)}.metric-icon{float:right;background:var(--pale);border-radius:10px;padding:10px;font-size:20px}.bar{height:10px;background:#e9eee9;border-radius:10px;overflow:hidden;margin:14px 0 9px}.bar span{display:block;height:100%;background:var(--green2);width:0;transition:width .25s}.status{display:inline-block;padding:6px 9px;border-radius:20px;font-size:12px;font-weight:700;background:var(--pale);color:var(--green)}.status.warn{background:var(--amber);color:#805a12}.status.bad{background:var(--red);color:#a12e2a}.status.neutral{background:#edf0ed;color:#526158}.muted{color:var(--muted);font-size:13px;line-height:1.5}.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;font-weight:650}.field input,.field select,.field textarea,input.search{width:100%;padding:11px;border:1px solid #ccd9ce;border-radius:8px;background:white;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus,input.search:focus{outline:2px solid #b5dbc1;border-color:var(--green)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:570px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf1ed;font-size:13px;vertical-align:middle}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;background:#fbfcfb}tbody tr:last-child td{border-bottom:0}.table-actions{display:flex;gap:6px}.table-actions button{padding:7px 9px;font-size:12px}.section-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 13px}.section-row h4{margin:0;font-size:16px}.empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}.notice{border-radius:10px;padding:13px 15px;line-height:1.5;font-size:13px;margin:16px 0;background:#eef5ef;border:1px solid #d8e8da}.notice.warn{background:var(--amber);border-color:#f1dfab;color:#75530f}.notice.red{background:var(--red);border-color:#f3cecb;color:#8f2d28}.toggle-line{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid #edf1ed}.toggle-line:last-child{border-bottom:0}.toggle-line strong{font-size:13px}.toggle-line p{margin:4px 0 0;color:var(--muted);font-size:12px}.switch{position:relative;width:46px;height:26px;flex:none}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;inset:0;border-radius:20px;background:#bdc8bf;cursor:pointer;transition:.2s}.slider:before{content:"";position:absolute;width:18px;height:18px;left:4px;top:4px;border-radius:50%;background:white;transition:.2s}.switch input:checked+.slider{background:var(--green)}.switch input:checked+.slider:before{transform:translateX(20px)}.plant-badge{font-size:28px;line-height:1;margin-bottom:10px}.plant-card h4{margin-bottom:6px}.plant-card p{margin:4px 0}.plant-preview{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:4px 0 16px;border:1px solid #e1ece4;border-radius:12px;background:linear-gradient(135deg,#f7fbf8,#eef7f1)}.plant-preview .plant-preview-badge{margin-bottom:0;width:56px;height:56px;font-size:34px;border-radius:14px}.plant-preview p{margin:3px 0 0}.plant-row-name{display:flex;align-items:center;gap:10px}.plant-row-icon{font-size:22px;line-height:1}.progress-note{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.footer{text-align:center;color:#839087;font-size:11px;padding:25px}.toast{position:fixed;right:20px;bottom:20px;background:#173f2b;color:white;padding:13px 17px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translateY(0)}.small{font-size:12px}.right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.chart{display:flex;align-items:flex-end;gap:8px;height:150px;padding:15px 4px 0;border-bottom:1px solid var(--line)}.chart-col{flex:1;min-width:12px;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}.chart-bar{width:min(34px,75%);min-height:3px;background:#3d9a67;border-radius:5px 5px 0 0}.chart-col small{font-size:10px;color:var(--muted)}.hidden{display:none!important}
+#authGate{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#e8f4eb,#f4f7f4)}
+.auth-card{width:min(100%,440px);background:white;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow)}
+.auth-card{width:min(100%,860px)}
+.auth-layout{display:grid;grid-template-columns:minmax(0,440px) minmax(260px,1fr);gap:28px;align-items:start}
+.auth-main{min-width:0}
+.auth-info{border-left:1px solid var(--line);padding-left:28px}
+.auth-info h3{margin:0 0 12px;font-size:16px}
+.auth-info p{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 14px}
+.auth-info ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.auth-info li{display:flex;gap:9px;color:var(--ink);font-size:13px;line-height:1.45}
+.auth-info li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green2);flex:none;margin-top:6px;box-shadow:0 0 0 4px var(--pale)}
+.developer-chip{display:inline-flex;align-items:center;gap:7px;margin-bottom:14px;padding:7px 10px;border-radius:20px;background:var(--pale);color:var(--green);font-size:12px;font-weight:700}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.auth-brand-icon{font-size:32px}.auth-brand h1{font-size:19px;margin:0 0 4px}.auth-brand p{margin:0;color:var(--muted);font-size:13px}
+.auth-card h2{font-size:22px;margin:0 0 7px}.auth-card>p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.5}
+.auth-card .field{margin-top:13px}.auth-card .controls{display:grid}.auth-card .controls button{width:100%}
+.auth-switch{margin-top:18px;text-align:center;font-size:13px;color:var(--muted)}.auth-switch button{padding:0;background:none;color:var(--green);text-decoration:underline}
+.auth-error{min-height:18px;margin:12px 0 0;color:#a12e2a;font-size:13px}.auth-notice{margin-top:18px;padding:11px 12px;border:1px solid #f1dfab;background:var(--amber);border-radius:9px;color:#75530f;font-size:12px;line-height:1.5}
+.account-panel{display:flex;align-items:center;gap:11px;padding:0;background:transparent;border-radius:0;color:#e4f1e8;font-size:12px}.account-avatar{width:46px;height:46px;display:grid;place-items:center;flex:none;border-radius:50%;background:#eaf7ef;color:#176b45;font-size:18px;font-weight:800;text-transform:uppercase}.account-details{min-width:0;display:grid;gap:3px}.account-label{color:#b8d5c3;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.account-panel strong{display:block;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-size:14px}.account-status{display:flex;align-items:center;gap:6px;color:#d6e9dc;font-size:12px}.account-status-dot{width:8px;height:8px;border-radius:50%;background:#74d39b;box-shadow:0 0 0 3px rgba(116,211,155,.14)}
+.sidebar-account{display:grid;gap:10px;padding:12px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);border-radius:14px}
+.sidebar-logout{width:100%;min-height:42px;justify-content:center;gap:8px;background:rgba(255,255,255,.04);color:#e8f5ec;border:1px solid rgba(214,233,220,.35);box-shadow:none}
+.sidebar-logout:hover:not(:disabled){background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45);box-shadow:none;transform:none}
+.sidebar-logout .icon{width:18px;height:18px}
+#appShell{display:none}#appShell.is-authenticated{display:grid}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:205px 1fr}.content{padding:20px}}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.sidebar{padding:13px;gap:12px}.brand{padding:3px 7px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:10px}.sidebar-note{display:none}.topbar{padding:15px 18px}.content{padding:16px}.grid,.grid-2{grid-template-columns:1fr}.page-head h3{font-size:21px}.form-grid{grid-template-columns:1fr}.metric{font-size:28px}}
+.profile-grid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(280px,1.15fr);gap:16px;margin-top:16px}
+.profile-content h4{margin:0 0 10px;font-size:17px}
+.profile-content p{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 12px}
+.profile-list{margin:0;padding-left:18px;color:var(--ink);font-size:13px;line-height:1.8}
+.auth-card{position:relative;overflow:hidden}
+.auth-card:before{content:"";position:absolute;right:-70px;top:-70px;width:180px;height:180px;border-radius:50%;background:rgba(33,134,83,.08);pointer-events:none}
+.auth-info{position:relative;border-left:0;border-radius:14px;padding:20px;background:linear-gradient(145deg,#f4faf6,#eaf4ed);box-shadow:inset 0 0 0 1px #dce9df}
+.profile-photo-card{position:relative;overflow:hidden;border:0;background:linear-gradient(135deg,#e8f4eb,#d5eadc);box-shadow:0 12px 32px rgba(23,107,69,.14)}
+.profile-photo-card:after{content:"DEVELOPER";position:absolute;right:-22px;bottom:18px;transform:rotate(-90deg);font-size:10px;font-weight:800;letter-spacing:.22em;color:rgba(23,107,69,.38)}
+.profile-photo-card .profile-img{border:5px solid rgba(255,255,255,.9);box-shadow:0 14px 28px rgba(23,107,69,.18)}
+.profile-page-hero{position:relative}
+.profile-page-hero:before{content:"";position:absolute;left:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:rgba(33,134,83,.06)}
+.developer-profile-button{width:100%;margin-top:14px;background:linear-gradient(135deg,#176b45,#218653);border-color:#176b45;box-shadow:0 8px 18px rgba(23,107,69,.16)}
+.developer-profile-button:hover:not(:disabled){background:linear-gradient(135deg,#125838,#176b45)}
+.proposal-open-button{display:block;width:100%;margin-top:10px;padding:10px 14px;border-radius:9px;font-weight:600;text-align:center;text-decoration:none}
+.developer-modal{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:24px;background:rgba(18,62,43,.72);backdrop-filter:blur(8px)}
+.developer-modal.open{display:grid}
+.developer-modal-card{width:min(920px,100%);max-height:calc(100vh - 48px);overflow:auto;position:relative;border:1px solid rgba(255,255,255,.55);border-radius:20px;padding:24px;background:#fff;box-shadow:0 24px 70px rgba(12,45,29,.28)}
+.developer-modal-close{position:absolute;right:16px;top:16px;width:42px;height:42px;padding:0;border-radius:50%;background:#eef5ef;color:#176b45;border-color:#d4e3d7;box-shadow:none}
+.developer-modal-header{display:flex;align-items:center;gap:18px;padding-right:54px;margin-bottom:18px}
+.developer-modal-photo{width:130px;height:130px;flex:none;object-fit:cover;object-position:center top;border-radius:18px;border:5px solid #eaf4ed;box-shadow:0 10px 24px rgba(23,107,69,.14)}
+.developer-modal-header h2{margin:0 0 6px;font-size:24px}
+.developer-modal-header p{margin:0;color:var(--muted);font-size:13px}
+.certificate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.certificate-card{overflow:hidden;padding:10px;background:linear-gradient(145deg,#f7faf8,#edf4ef)}
+.certificate-card img{display:block;width:100%;height:auto;border:1px solid #d9e6dc;border-radius:8px;background:white}
+.certificate-card p{margin:9px 2px 1px;text-align:center;font-size:12px;font-weight:700;color:#315744}
+#authGate{position:relative;overflow:hidden}
+#authGate:before,#authGate:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+#authGate:before{width:420px;height:420px;left:-180px;bottom:-210px;background:radial-gradient(circle,rgba(33,134,83,.16),rgba(33,134,83,0) 70%)}
+#authGate:after{width:360px;height:360px;right:-150px;top:-190px;background:radial-gradient(circle,rgba(120,181,141,.19),rgba(120,181,141,0) 70%)}
+.auth-card{border-top:5px solid #176b45;background:rgba(255,255,255,.97)}
+.auth-brand-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#176b45;color:white}
+.auth-brand-icon svg{width:28px;height:28px;fill:none;stroke:white;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Premium sign-in experience */
+#authGate{
+  background:
+    radial-gradient(circle at 12% 18%,rgba(255,255,255,.72) 0 4px,transparent 5px),
+    radial-gradient(circle at 88% 82%,rgba(255,255,255,.45) 0 3px,transparent 4px),
+    linear-gradient(135deg,#123e2b 0%,#1b5b3b 48%,#eaf4ed 48%,#f7faf8 100%)
+}
+.auth-card{
+  width:min(980px,calc(100% - 32px));
+  padding:0;
+  display:grid;
+  grid-template-rows:auto 1fr;
+  border:1px solid rgba(255,255,255,.72);
+  border-top:0;
+  border-radius:22px;
+  background:rgba(255,255,255,.96);
+  box-shadow:0 28px 70px rgba(12,45,29,.28);
+  backdrop-filter:blur(14px)
+}
+.auth-card:before{display:none}
+.auth-brand{
+  height:92px;
+  margin:0;
+  padding:20px 26px;
+  border-bottom:1px solid #dde9df;
+  background:linear-gradient(90deg,#fff 0%,#f7fbf8 100%)
+}
+.auth-brand-icon{
+  width:52px;height:52px;border-radius:16px;
+  box-shadow:0 10px 24px rgba(23,107,69,.22)
+}
+.auth-brand h1{font-size:21px;letter-spacing:-.25px}
+.auth-brand p{display:flex;align-items:center;gap:7px}
+.auth-brand p:before{content:"";width:7px;height:7px;border-radius:50%;background:#4ca56d;box-shadow:0 0 0 4px #e1efe5}
+.auth-layout{
+  grid-template-columns:minmax(390px,.92fr) minmax(390px,1.08fr);
+  gap:0;
+  min-height:510px
+}
+.auth-main{padding:34px 38px;border-right:1px solid #e5ede7}
+.auth-main h2{font-size:28px;letter-spacing:-.7px;margin-top:0}
+.auth-main>form>p{max-width:360px}
+.auth-main .field{margin-top:16px}
+.auth-main .field input{height:48px;border-radius:10px;padding:12px 13px;background:#fbfcfb}
+.auth-main .password-row input{border-radius:10px 0 0 10px}
+.auth-main .password-toggle{border-radius:0 10px 10px 0;height:48px}
+.auth-main .controls{margin-top:22px}
+.auth-main .controls button{height:48px;border-radius:10px;background:linear-gradient(135deg,#176b45,#218653);font-size:14px}
+.auth-switch{padding-top:4px}
+.auth-info{
+  margin:18px;
+  padding:30px;
+  border-radius:16px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.94),rgba(232,244,235,.92)),
+    repeating-linear-gradient(45deg,transparent 0 12px,rgba(23,107,69,.025) 12px 13px);
+  box-shadow:inset 0 0 0 1px #d7e7dc
+}
+.auth-info h3{font-size:15px;margin-top:18px}
+.auth-info p{font-size:13px}
+.auth-info li{padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.58)}
+.auth-info li:before{margin-top:5px}
+.developer-chip{border:1px solid #cce0d2}
+.developer-profile-button{
+  height:48px;border-radius:10px;
+  background:linear-gradient(135deg,#176b45,#2b9059);
+  box-shadow:0 10px 22px rgba(23,107,69,.18)
+}
+@media(max-width:820px){
+  #authGate{padding:16px;background:linear-gradient(145deg,#123e2b 0 34%,#edf4ef 34%)}
+  .auth-card{width:min(620px,100%)}
+  .auth-layout{grid-template-columns:1fr;min-height:0}
+  .auth-main{padding:28px 24px;border-right:0;border-bottom:1px solid #e5ede7}
+  .auth-info{margin:14px;padding:22px}
+  .auth-brand{height:auto;padding:18px 20px}
+  .auth-brand h1{font-size:18px}
+}
+@media(max-width:700px){.auth-layout{grid-template-columns:1fr}.auth-info{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:20px}.profile-grid,.certificate-grid{grid-template-columns:1fr}.developer-modal-header{align-items:flex-start}.developer-modal-photo{width:96px;height:96px}.developer-modal-card{padding:18px}}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #78b58d;outline-offset:2px}
+.card{transition:box-shadow .18s ease,transform .18s ease}.card:hover{box-shadow:0 9px 28px rgba(23,65,39,.1)}
+.password-row{display:flex;gap:8px}.password-row input{min-width:0;flex:1}.password-toggle{background:#e8efe9;color:#234b35;padding:9px 12px}
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear{display:none}
+.password-meter{width:100%;height:8px;margin:6px 0 2px;accent-color:var(--green)}.password-strength{font-size:12px;color:var(--muted)}
+.skip-link{position:absolute;left:12px;top:-50px;background:white;color:var(--green);padding:10px 12px;border-radius:8px;z-index:20}.skip-link:focus{top:12px}
+.profile-img{display:block;width:100%;max-width:900px;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:8px}
+/* Professional GreenFlow button system */
+button{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:40px;
+  border:1px solid #176b45;
+  border-radius:7px;
+  padding:9px 14px;
+  background:#176b45;
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.01em;
+  box-shadow:0 2px 5px rgba(18,62,43,.12),inset 0 1px rgba(255,255,255,.10);
+  overflow:hidden;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .12s ease;
+  -webkit-tap-highlight-color:transparent
+}
+button:hover:not(:disabled){
+  background:#125838;
+  border-color:#125838;
+  box-shadow:0 5px 12px rgba(18,62,43,.18),inset 0 1px rgba(255,255,255,.10);
+  transform:translateY(-1px);
+  filter:none
+}
+button:active:not(:disabled){
+  background:#0f4b2f;
+  border-color:#0f4b2f;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.18);
+  transform:translateY(0)
+}
+button:focus-visible{
+  outline:3px solid rgba(76,154,106,.28);
+  outline-offset:3px
+}
+button:disabled{
+  opacity:.48;
+  box-shadow:none;
+  filter:none
+}
+.btn-light{
+  background:#eef3ef;
+  color:#2d503d;
+  border-color:#d6dfd8;
+  box-shadow:0 1px 3px rgba(32,49,40,.06)
+}
+.btn-light:hover:not(:disabled){
+  background:#e4ece6;
+  color:#1d4430;
+  border-color:#bccbbf;
+  box-shadow:0 4px 10px rgba(32,49,40,.10)
+}
+.btn-outline{
+  background:#fff;
+  color:#176b45;
+  border-color:#b4c7ba;
+  box-shadow:0 1px 3px rgba(32,49,40,.05)
+}
+.btn-outline:hover:not(:disabled){
+  background:#f3f8f4;
+  color:#125838;
+  border-color:#799e86;
+  box-shadow:0 4px 10px rgba(32,49,40,.08)
+}
+.btn-danger{
+  background:#fff;
+  color:#a73530;
+  border-color:#dfaaa7;
+  box-shadow:0 1px 3px rgba(125,45,40,.05)
+}
+.btn-danger:hover:not(:disabled){
+  background:#b83c36;
+  color:#fff;
+  border-color:#b83c36;
+  box-shadow:0 5px 12px rgba(184,60,54,.16)
+}
+.nav button{
+  width:100%;
+  min-height:44px;
+  border-color:transparent;
+  border-radius:7px;
+  background:transparent;
+  color:#d8e9df;
+  box-shadow:none;
+  font-weight:600
+}
+.nav button:hover:not(:disabled){
+  background:rgba(255,255,255,.075);
+  border-color:rgba(255,255,255,.06);
+  color:#fff;
+  box-shadow:none;
+  transform:none
+}
+.nav button.active{
+  background:#285940;
+  border-color:rgba(255,255,255,.09);
+  color:#fff;
+  box-shadow:inset 3px 0 #84c6a1
+}
+.password-toggle{
+  flex:none;
+  width:44px;
+  min-width:44px;
+  padding:8px;
+  background:#f3f7f4;
+  color:#315744;
+  border-color:#cdd9d1;
+  box-shadow:none
+}
+.password-toggle .icon{
+  width:20px;
+  height:20px
+}
+.password-toggle:hover:not(:disabled){
+  background:#e7efe9;
+  color:#176b45;
+  border-color:#aabdaf
+}
+.auth-switch button{
+  min-height:auto;
+  display:inline;
+  width:auto;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+  color:#176b45;
+  box-shadow:none;
+  font-size:inherit;
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:3px
+}
+.auth-switch button:hover:not(:disabled){
+  background:none;
+  color:#0f5736;
+  box-shadow:none;
+  transform:none
+}
+.account-panel button{
+  min-height:32px;
+  border-radius:6px;
+  padding:6px 9px
+}
+.table-actions button{
+  min-height:32px;
+  padding:7px 9px
+}
+.page-head>.page-actions,
+.right{
+  margin-left:auto
+}
+.page-head>button:only-of-type{
+  margin-left:auto
+}
+.controls{
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px
+}
+.card>.controls{
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid #edf1ed
+}
+.right{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end
+}
+.auth-card .controls{
+  display:grid;
+  justify-content:stretch
+}
+.auth-card .controls button{
+  width:100%
+}
+.table-actions{
+  justify-content:flex-end
+}
+.section-row .search{
+  max-width:270px
+}
+.nav button{
+  position:relative;
+  gap:10px
+}
+.nav button::after{
+  content:"";
+  position:absolute;
+  right:12px;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:transparent;
+  transition:background .16s ease,transform .16s ease
+}
+.nav button.active::after{
+  background:#a8dab7;
+  transform:scale(1.15)
+}
+.nav button:not(.active):hover::after{
+  background:#86b899
+}
+button[type="submit"]{
+  min-width:150px
+}
+button[aria-pressed="true"],
+.nav button.active,
+.switch input:checked+.slider{
+  border-color:#176b45
+}
+.controls>button:only-child{
+  min-width:170px
+}
+.card>.controls{
+  border-top:1px solid #edf1ed
+}
+.page-head{
+  align-items:center
+}
+.btn-danger:active:not(:disabled){
+  background:#9d302b;
+  border-color:#9d302b
+}
+.password-row{
+  align-items:stretch
+}
+.password-toggle{
+  height:auto
+}
+.account-panel button.btn-light{
+  background:#edf3ef;
+  color:#234b35;
+  border-color:rgba(255,255,255,.18)
+}
+.account-panel button.btn-light:hover:not(:disabled){
+  background:#fff;
+  color:#176b45;
+  border-color:#fff
+}
+.auth-card button[type="submit"]{
+  min-height:44px;
+  font-size:14px
+}
+.table-actions button{
+  min-width:58px
+}
+@media(max-width:700px){
+  .nav{
+    scroll-snap-type:x proximity;
+    scrollbar-width:none
+  }
+  .nav::-webkit-scrollbar{
+    display:none
+  }
+  .nav button{
+    scroll-snap-align:start
+  }
+  .page-head>div{
+    width:100%
+  }
+  .controls{
+    width:100%
+  }
+  button[type="submit"],
+  .controls>button:only-child{
+    min-width:0
+  }
+}
+.password-row .password-toggle{
+  align-self:stretch
+}
+.account-panel{
+  align-items:center
+}
+.account-panel>button{
+  flex:none
+}
+.nav{
+  align-content:start
+}
+@media(max-width:700px){
+  .page-head>button:only-of-type,
+  .page-head>.right,
+  .right{
+    width:100%;
+    margin-left:0
+  }
+  .right{
+    display:grid;
+    grid-template-columns:1fr 1fr
+  }
+  .controls{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr))
+  }
+  .controls>button,
+  .right>button{
+    width:100%
+  }
+  .table-actions{
+    min-width:max-content
+  }
+  .section-row .search{
+    max-width:none;
+    width:100%
+  }
+  .account-panel{
+    width:100%
+  }
+}
+/* Clear, consistent typography throughout the interface */
+body{
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  line-height:1.55;
+  letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility
+}
+h1,h2,h3,h4,p{
+  overflow-wrap:anywhere
+}
+h1,h2,h3,h4{
+  color:var(--ink);
+  line-height:1.25;
+  letter-spacing:-.025em
+}
+.brand h1,
+.auth-brand h1{
+  color:inherit;
+  letter-spacing:-.02em
+}
+.topbar h2{
+  font-size:clamp(19px,2vw,23px);
+  font-weight:750
+}
+.page-head h3{
+  font-size:clamp(22px,2.4vw,27px);
+  font-weight:750;
+  letter-spacing:-.035em
+}
+.card h4,
+.section-row h4{
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:-.015em
+}
+.page-head p,
+.muted,
+.auth-card>p{
+  line-height:1.65
+}
+.metric-label,
+.metric-foot,
+.field label,
+.toggle-line strong{
+  letter-spacing:.01em
+}
+.field label{
+  color:#34473b;
+  font-size:13px;
+  font-weight:650;
+  line-height:1.4
+}
+.field input,
+.field select,
+.field textarea,
+input.search{
+  font-size:14px;
+  line-height:1.45
+}
+input::placeholder,
+textarea::placeholder{
+  color:#87948b;
+  opacity:1
+}
+th{
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.075em
+}
+td{
+  line-height:1.5
+}
+.status,
+.demo-pill{
+  font-size:11px;
+  letter-spacing:.035em
+}
+.sidebar-note,
+.account-panel{
+  line-height:1.6
+}
+.small,
+.chart-col small{
+  line-height:1.45
+}
+.auth-card h2{
+  font-size:24px;
+  font-weight:750;
+  letter-spacing:-.035em
+}
+.auth-error{
+  line-height:1.45
+}
+button{
+  line-height:1.25;
+  letter-spacing:.015em
+}
+.nav button{
+  font-size:13px;
+  letter-spacing:.005em
+}
+.metric{
+  font-variant-numeric:tabular-nums;
+  line-height:1.1
+}
+@media(max-width:700px){
+  body{
+    font-size:14px
+  }
+  .page-head h3{
+    font-size:22px
+  }
+  .topbar h2{
+    font-size:19px
+  }
+  .auth-card{
+    padding:23px
+  }
+}
+:root{
+  --muted:#59695f
+}
+body{
+  font-size:14.5px;
+  line-height:1.6
+}
+.topbar p,
+.metric-foot,
+.toggle-line p,
+.sidebar-note,
+.auth-switch,
+.password-strength{
+  font-size:13px
+}
+.muted,
+.page-head p,
+.notice,
+.empty{
+  font-size:14px
+}
+.small{
+  font-size:12.5px;
+  color:#5f6e64
+}
+.card h4,
+.section-row h4{
+  padding-left:9px;
+  border-left:3px solid #8fbea0
+}
+.plant-card h4{
+  padding-left:0;
+  border-left:0
+}
+.metric-label{
+  font-weight:600
+}
+.metric,
+td,
+.toggle-line>strong{
+  font-variant-numeric:tabular-nums
+}
+.notice,
+.sidebar-note,
+.toggle-line p,
+.muted{
+  text-wrap:pretty
+}
+.metric-label{
+  color:#53645a;
+  font-size:11px;
+  font-weight:750;
+  letter-spacing:.075em;
+  text-transform:uppercase
+}
+.metric{
+  color:#176b45;
+  font-size:clamp(32px,3vw,37px);
+  font-weight:800;
+  letter-spacing:-1.1px
+}
+.metric-foot{
+  color:#65756b;
+  font-size:13px
+}
+.card h4,
+.section-row h4{
+  color:#263b2e
+}
+.toggle-line strong,
+td strong,
+#recentActivity strong{
+  color:#2d4435;
+  font-weight:700
+}
+.status{
+  font-weight:750;
+  letter-spacing:.025em
+}
+th{
+  color:#53645a
+}
+.topbar p{
+  color:#5f6e64;
+  font-size:13px
+}
+.auth-brand p{
+  letter-spacing:.01em
+}
+.password-strength{
+  line-height:1.5
+}
+.chart-col small{
+  font-variant-numeric:tabular-nums;
+  font-weight:650
+}
+@media(max-width:700px){
+  body{
+    font-size:14px
+  }
+  .muted,
+  .page-head p,
+  .notice,
+  .empty{
+    font-size:13.5px
+  }
+  .metric{
+    font-size:32px
+  }
+}
+.icon,
+.brand-icon svg,
+.auth-brand-icon svg,
+.metric-icon svg,
+.plant-badge svg{
+  display:block;
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex:none
+}
+.brand-icon svg{
+  width:29px;
+  height:29px
+}
+.auth-brand-icon svg{
+  width:34px;
+  height:34px
+}
+.nav button{
+  justify-content:flex-start;
+  gap:11px
+}
+.nav button .icon{
+  width:18px;
+  height:18px;
+  opacity:.9
+}
+.nav button.active .icon{
+  opacity:1
+}
+.metric-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  float:none;
+  width:42px;
+  height:42px;
+  padding:0;
+  color:#176b45
+}
+.metric-icon svg{
+  width:22px;
+  height:22px
+}
+.plant-badge{
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  border-radius:12px;
+  background:linear-gradient(145deg,#eaf5ec,#dceee0);
+  color:#176b45;
+  font-size:28px;
+  line-height:1
+}
+.plant-badge svg{
+  width:30px;
+  height:30px
+}
+.plant-row-icon svg{
+  width:22px;
+  height:22px;
+  vertical-align:middle
+}
+.demo-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px
+}
+.demo-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#b78218;
+  box-shadow:0 0 0 3px rgba(183,130,24,.14)
+}
+body{
+  font-size:15px;
+  line-height:1.65
+}
+button,
+input,
+select,
+textarea{
+  font-size:14px
+}
+.nav button{
+  font-size:14px
+}
+.brand small,
+.footer,
+.chart-col small,
+.small,
+.progress-note,
+.table-actions button{
+  font-size:13px
+}
+.brand small,
+.footer,
+.chart-col small,
+.progress-note,
+input::placeholder,
+textarea::placeholder{
+  color:#5f6e64
+}
+.status,
+.demo-pill{
+  font-size:13px
+}
+.metric-label{
+  font-size:12px
+}
+.metric-foot,
+.toggle-line p,
+.topbar p,
+.auth-card>p,
+.auth-brand p,
+.field label,
+.auth-switch,
+.password-strength{
+  font-size:14px
+}
+.muted,
+.page-head p,
+.notice,
+.empty{
+  font-size:15px
+}
+th{
+  font-size:12px
+}
+td{
+  font-size:14px;
+  line-height:1.6
+}
+.account-panel{
+  font-size:13px
+}
+@media(max-width:700px){
+  body{
+    font-size:14.5px
+  }
+  .muted,
+  .page-head p,
+  .notice,
+  .empty{
+    font-size:14px
+  }
+}
+body{
+  background-color:#f4faf6;
+  background-image:
+    radial-gradient(ellipse at 85% 0%,rgba(188,230,203,.22),transparent 30rem),
+    linear-gradient(180deg,#fbfefd 0%,#f3faf5 55%,#eef7f1 100%)
+}
+.layout{
+  background:transparent
+}
+.sidebar{
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(89,157,110,.20),transparent 19rem),
+    linear-gradient(160deg,#174a33 0%,#123e2b 52%,#0d3323 100%)
+}
+.main{
+  background:transparent
+}
+.topbar{
+  background:rgba(255,255,255,.78);
+  border-bottom-color:rgba(220,233,223,.9);
+  backdrop-filter:blur(14px)
+}
+.card,
+.auth-card{
+  background:#ffffff;
+  border-color:#e3eee6;
+  box-shadow:0 10px 30px rgba(24,73,45,.06)
+}
+#authGate{
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(188,230,203,.28),transparent 28rem),
+    radial-gradient(ellipse at 90% 85%,rgba(210,236,218,.24),transparent 30rem),
+    linear-gradient(180deg,#fbfefd 0%,#f2f9f4 100%)
+}
+.metric-icon,
+.plant-badge{
+  background:linear-gradient(145deg,#eaf5ec,#dceee0)
+}
+.bar{
+  background:#e4ede5
+}
+.brand small,
+.footer,
+.chart-col small,
+.small,
+.progress-note,
+.table-actions button{
+  font-size:12px
+}
+.brand small,
+.footer,
+.chart-col small,
+.progress-note{
+  color:#5f6e64
+}
+.status{
+  font-size:12px
+}
+.demo-pill{
+  font-size:12px;
+  letter-spacing:.045em
+}
+th{
+  font-size:11px;
+  letter-spacing:.065em
+}
+.progress-note{
+  line-height:1.45
+}
+.chart-col small{
+  font-weight:650
+}
+.chart-value{
+  color:var(--green);
+  font-size:10px;
+  font-weight:700;
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:700px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .sidebar,.nav{min-width:0;max-width:100%}
+  .nav button{width:auto;flex:0 0 auto}
+  .topbar{flex-wrap:wrap}
+  .topbar>div:first-child{min-width:0}
+  .content .grid[style*="repeat(2"]{grid-template-columns:1fr!important}
+  .chart{gap:4px}
+  .chart-col{min-width:0}
+  .chart-col small{font-size:9px}
+}
+
+/* 2026 responsive interface refresh */
+:root{
+  --bg:#f3faf5;
+  --line:#e1ece4;
+  --shadow:0 12px 32px rgba(29,72,48,.07);
+  --ink:#183226
+}
+body{
+  background:
+    radial-gradient(circle at 85% -5%,rgba(173,223,191,.18),transparent 24rem),
+    linear-gradient(180deg,#fbfefd 0%,#f4faf6 60%,#edf7f0 100%)
+}
+.layout{grid-template-columns:260px minmax(0,1fr)}
+.sidebar{
+  background:linear-gradient(180deg,#153e2d 0%,#102e21 100%);
+  border-right:1px solid rgba(255,255,255,.06);
+  position:sticky;
+  top:0;
+  height:100vh
+}
+.brand{padding:5px 8px 10px}
+.brand-icon{
+  width:44px;height:44px;
+  display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;
+  background:rgba(255,255,255,.08)
+}
+.brand-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav{gap:5px}
+.nav button{justify-content:flex-start;padding:11px 13px}
+.sidebar-account{margin-top:2px}
+.topbar{
+  display:block;
+  min-height:82px;
+  padding:16px 32px 10px;
+  position:sticky;
+  top:0;
+  z-index:5;
+  backdrop-filter:blur(14px);
+  background:rgba(255,255,255,.92)
+}
+.topbar-main{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.topbar-main>div:first-child{min-width:0}
+.topbar h2{font-size:22px}
+.topbar-actions{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:none}
+.topbar-logout{min-height:36px;padding:7px 12px;display:inline-flex;align-items:center;gap:7px;border-radius:10px;background:#f2f7f3;color:#315b41;border-color:#dbe8de;box-shadow:0 2px 6px rgba(23,65,39,.06)}
+.topbar-logout .icon{width:16px;height:16px}
+.topbar-logout:hover:not(:disabled){background:#e8f2eb;color:#174e32;border-color:#c8ddce;box-shadow:0 5px 12px rgba(23,65,39,.12);transform:translateY(-1px)}
+.sidebar-profile-button{width:70px;min-width:70px;height:70px;min-height:70px;padding:12px;border-radius:14px;background:#1b4b35;color:#e4f1e8;border-color:rgba(255,255,255,.14);box-shadow:none}
+.sidebar-profile-button .icon{width:42px;height:42px}
+.sidebar-profile-button:hover:not(:disabled){background:#285940;border-color:rgba(255,255,255,.2);box-shadow:none;transform:translateY(-1px)}
+.sidebar-profile-button[aria-current="page"]{background:#285940;border-color:#84c6a1;box-shadow:inset 0 0 0 1px #84c6a1}
+.top-nav{display:flex;align-items:center;gap:8px;max-width:100%;margin-top:14px;padding:9px;border:1px solid #e2ece4;border-radius:15px;background:linear-gradient(110deg,#f6faf7,#eef5f0);overflow-x:auto;scrollbar-width:thin;scrollbar-color:#b9cbbd transparent}
+.top-nav button{display:inline-flex;align-items:center;justify-content:flex-start;gap:9px;flex:none;min-height:46px;padding:7px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#53665a;box-shadow:none;font-size:12px;font-weight:700;white-space:nowrap;transform:none}
+.top-nav button .icon{width:30px;height:30px;flex:none;padding:6px;border:1px solid #e2ece4;border-radius:8px;background:#fff;color:#31734c}
+.top-nav button:hover:not(:disabled){background:#fff;border-color:#d9e7dc;color:#176b45;box-shadow:0 4px 11px rgba(23,65,39,.08);transform:translateY(-1px)}
+.top-nav button.active{background:linear-gradient(135deg,#176b45,#218653);border-color:#176b45;color:white;box-shadow:0 4px 10px rgba(23,107,69,.2)}
+.top-nav button.active .icon{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.18);color:#fff}
+.top-nav button:focus-visible{outline:3px solid rgba(76,154,106,.3);outline-offset:2px}
+.top-nav::-webkit-scrollbar{height:5px}
+.top-nav::-webkit-scrollbar-thumb{background:#b9cbbd;border-radius:5px}
+.profile-shortcut{min-height:36px;padding:7px 11px}
+.profile-shortcut[aria-current="page"]{background:#eef6f0;border-color:#799e86;color:#125838}
+.brand-title{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.brand-title h1{width:100%}
+
+.brand-profile-shortcut{flex:none;width:60px;min-width:60px;height:60px;min-height:60px;padding:10px;border-radius:50%}
+.brand-profile-shortcut .icon{width:34px;height:34px}
+.brand-title h1{font-size:13px}
+.profile-heading{display:flex;align-items:center;gap:10px}
+.profile-heading-icon{width:60px;height:60px;display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;background:var(--pale);color:var(--green)}
+.profile-heading-icon .icon{width:34px;height:34px}
+.content{max-width:1320px;padding:28px 32px 40px}
+.page-head{margin-bottom:24px}
+.page-head h3{font-size:28px}
+.card{
+  border-color:rgba(205,218,208,.9);
+  border-radius:16px;
+  box-shadow:var(--shadow)
+}
+.card:hover{transform:translateY(-2px)}
+.grid{gap:18px}
+.grid-2{gap:18px}
+.metric{font-size:34px}
+.metric-icon{
+  width:42px;height:42px;
+  display:grid;place-items:center;
+  float:none
+}
+.metric-label{align-items:center}
+.metric-icon svg{width:22px;height:22px;fill:none;stroke:var(--green);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bar{height:8px}
+.notice{border-radius:12px}
+.field input,.field select,.field textarea,input.search,select{
+  min-height:44px;
+  border-radius:9px
+}
+.form-grid{gap:16px}
+th{position:sticky;top:0;z-index:1;background:#f7faf8}
+.table-wrap{border-radius:10px}
+tbody tr{transition:background .15s ease}
+tbody tr:hover{background:#f8fbf8}
+.toast{bottom:24px;right:24px;border:1px solid rgba(255,255,255,.12);border-radius:12px}
+.demo-pill{display:flex;align-items:center;gap:7px}
+.demo-dot{width:7px;height:7px;border-radius:50%;background:#bd8a2e;box-shadow:0 0 0 4px rgba(189,138,46,.12)}
+.live-clock{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;margin-top:4px}
+.page.active{animation:page-enter .22s ease-out}
+@keyframes page-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1000px){
+  .layout{grid-template-columns:220px minmax(0,1fr)}
+  .content{padding:24px}
+  .topbar{padding-left:24px;padding-right:24px}
+}
+@media(max-width:700px){
+  .sidebar{
+    position:relative;
+    height:auto
+  }
+  .layout{grid-template-columns:1fr}
+  .topbar{position:relative;min-height:74px;padding:14px 16px 9px}
+  .topbar-main{align-items:flex-start}
+  .top-nav{margin-top:12px;gap:5px;padding-top:10px}
+  .top-nav button{min-height:40px;padding:7px 10px;font-size:11px}
+  .content{padding:18px 16px 30px}
+  .page-head h3{font-size:24px}
+  .grid{gap:12px}
+  .grid-2{gap:12px}
+  .card{border-radius:14px}
+  .brand{padding:4px 6px}
+  .brand-icon{width:38px;height:38px}
+  .nav{padding-bottom:2px}
+  .sidebar-account{display:grid}
+  .demo-pill{padding:7px 9px}
+  .toast{left:16px;right:16px;bottom:16px;text-align:center}
+}
+/* Final sign-in visual precedence */
+#authGate{
+  background:
+    radial-gradient(circle at 14% 18%,rgba(255,255,255,.18) 0 2px,transparent 3px),
+    radial-gradient(circle at 88% 72%,rgba(169,215,187,.18) 0 3px,transparent 4px),
+    linear-gradient(135deg,#123e2b 0%,#1b5b3b 43%,#edf5ef 43%,#f7faf8 100%) !important
+}
+.auth-card{
+  width:min(980px,calc(100% - 32px)) !important;
+  display:grid;
+  grid-template-rows:auto 1fr;
+  padding:0 !important;
+  border:1px solid rgba(255,255,255,.75);
+  border-top:5px solid #176b45;
+  border-radius:22px;
+  background:rgba(255,255,255,.97) !important;
+  box-shadow:0 30px 80px rgba(10,48,30,.34) !important;
+  backdrop-filter:blur(14px)
+}
+.auth-card:before{display:none}
+.auth-brand{
+  height:92px;
+  margin:0 !important;
+  padding:20px 26px;
+  border-bottom:1px solid #dde9df;
+  background:linear-gradient(90deg,#fff 0%,#f7fbf8 100%)
+}
+.auth-layout{
+  grid-template-columns:minmax(390px,.92fr) minmax(390px,1.08fr);
+  gap:0;
+  min-height:510px
+}
+.auth-main{
+  min-width:0;
+  padding:34px 38px;
+  border-right:1px solid #e5ede7
+}
+.auth-main h2{margin-top:0;font-size:28px;letter-spacing:-.7px}
+.auth-main .field input{height:48px;border-radius:10px;background:#fbfcfb}
+.auth-main .password-row input{border-radius:10px 0 0 10px}
+.auth-main .password-toggle{height:48px;border-radius:0 10px 10px 0}
+.auth-main .controls{margin-top:22px}
+.auth-main .controls button{
+  height:48px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#176b45,#218653)
+}
+.auth-info{
+  margin:18px;
+  padding:30px;
+  border-left:0;
+  border-radius:16px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.94),rgba(232,244,235,.92)),
+    repeating-linear-gradient(45deg,transparent 0 12px,rgba(23,107,69,.025) 12px 13px);
+  box-shadow:inset 0 0 0 1px #d7e7dc
+}
+.auth-info li{padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.58)}
+.developer-profile-button{
+  height:48px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#176b45,#2b9059);
+  box-shadow:0 10px 22px rgba(23,107,69,.18)
+}
+.developer-modal-card{
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.72);
+  background:linear-gradient(145deg,#fff,#f8fbf9)
+}
+@media(max-width:820px){
+  #authGate{
+    padding:16px;
+    background:linear-gradient(145deg,#123e2b 0 30%,#edf4ef 30%) !important
+  }
+  .auth-card{width:min(620px,100%) !important}
+  .auth-layout{grid-template-columns:1fr;min-height:0}
+  .auth-main{padding:28px 24px;border-right:0;border-bottom:1px solid #e5ede7}
+  .auth-info{margin:14px;padding:22px}
+  .auth-brand{height:auto;padding:18px 20px}
+  .auth-brand h1{font-size:18px}
+}
+@media(max-width:700px){
+  .auth-card{border-radius:18px}
+  .auth-layout,.profile-grid,.certificate-grid{grid-template-columns:1fr}
+  .auth-info{border-left:0;padding:20px}
+  .developer-modal-header{align-items:flex-start}
+  .developer-modal-photo{width:96px;height:96px}
+  .developer-modal-card{padding:18px}
+}
+.demo-divider{display:flex;align-items:center;gap:12px;margin:17px 0 12px;color:#6b7b70;font-size:11px;text-align:center}
+.demo-divider:before,.demo-divider:after{content:"";height:1px;flex:1;background:#dfe9e1}
+.demo-workspace-button{
+  width:100%;height:46px;border-radius:10px;
+  background:#fff;color:#176b45;border:1px solid #a9cbb4;
+  box-shadow:0 4px 12px rgba(23,107,69,.07)
+}
+.demo-workspace-button:hover:not(:disabled){background:#f1f8f3;color:#125838;border-color:#78a989}
+.demo-workspace-note{margin:8px 0 0;text-align:center;color:#718076;font-size:11px}
+.page.active .page-head,
+.page.active > .notice{animation:dashboard-rise .48s cubic-bezier(.2,.7,.25,1) both}
+.page.active .grid > .card,
+.page.active .grid-2 > .card{animation:dashboard-rise .52s cubic-bezier(.2,.7,.25,1) both}
+.page.active .grid > .card:nth-child(2),
+.page.active .grid-2 > .card:nth-child(2){animation-delay:.07s}
+.page.active .grid > .card:nth-child(3){animation-delay:.14s}
+.page.active .grid > .card:nth-child(4){animation-delay:.21s}
+#page-dashboard.active > .grid-2 > .card{animation-delay:.16s}
+#page-dashboard.active > .grid-2 > .card:nth-child(2){animation-delay:.23s}
+.bar span{transition:width .7s cubic-bezier(.2,.75,.2,1)}
+#page-dashboard .bar span{position:relative;overflow:hidden}
+#page-dashboard .bar span:after{
+  content:"";position:absolute;inset:0 auto 0 -45%;width:35%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  animation:dashboard-shine 3.8s ease-in-out infinite
+}
+.chart-bar{transform-origin:bottom;animation:dashboard-grow .75s cubic-bezier(.2,.7,.25,1) both}
+.chart-col:nth-child(2) .chart-bar{animation-delay:.06s}
+.chart-col:nth-child(3) .chart-bar{animation-delay:.12s}
+.chart-col:nth-child(4) .chart-bar{animation-delay:.18s}
+.chart-col:nth-child(5) .chart-bar{animation-delay:.24s}
+.chart-col:nth-child(6) .chart-bar{animation-delay:.3s}
+.chart-col:nth-child(7) .chart-bar{animation-delay:.36s}
+.chart-col:nth-child(8) .chart-bar{animation-delay:.42s}
+.chart-col:nth-child(9) .chart-bar{animation-delay:.48s}
+.chart-col:nth-child(10) .chart-bar{animation-delay:.54s}
+.chart-col:nth-child(11) .chart-bar{animation-delay:.6s}
+.chart-col:nth-child(12) .chart-bar{animation-delay:.66s}
+.status.bad{animation:dashboard-status-pulse 2.4s ease-in-out infinite}
+@keyframes dashboard-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dashboard-grow{from{transform:scaleY(.04);opacity:.45}to{transform:scaleY(1);opacity:1}}
+@keyframes dashboard-shine{0%,55%{transform:translateX(0);opacity:0}70%{opacity:1}100%{transform:translateX(430%);opacity:0}}
+@keyframes dashboard-status-pulse{0%,100%{box-shadow:0 0 0 0 rgba(161,46,42,0)}50%{box-shadow:0 0 0 4px rgba(161,46,42,.12)}}
+@media(prefers-reduced-motion:reduce){
+  .page.active .page-head,.page.active > .notice,.page.active .grid > .card,.page.active .grid-2 > .card,
+  #page-dashboard .bar span:after,.chart-bar,.status.bad{
+    animation:none!important
+  }
+  .bar span{transition:none!important}
+}
+/* App-wide motion pass */
+#appShell.is-authenticated{animation:app-arrive .48s ease-out both}
+#appShell.is-authenticated .sidebar{animation:sidebar-arrive .55s cubic-bezier(.2,.7,.25,1) both}
+#appShell.is-authenticated .brand{animation:dashboard-rise .45s .08s both}
+#appShell.is-authenticated .sidebar-account{animation:dashboard-rise .48s .16s both}
+#appShell.is-authenticated .sidebar-note{animation:dashboard-rise .48s .24s both}
+#appShell.is-authenticated .topbar{animation:topbar-arrive .45s .08s both}
+#appShell.is-authenticated .top-nav button{animation:nav-arrive .42s both}
+#appShell.is-authenticated .top-nav button:nth-child(2){animation-delay:.04s}
+#appShell.is-authenticated .top-nav button:nth-child(3){animation-delay:.08s}
+#appShell.is-authenticated .top-nav button:nth-child(4){animation-delay:.12s}
+#appShell.is-authenticated .top-nav button:nth-child(5){animation-delay:.16s}
+#appShell.is-authenticated .top-nav button:nth-child(6){animation-delay:.2s}
+#appShell.is-authenticated .page.active > .card{animation:dashboard-rise .52s cubic-bezier(.2,.7,.25,1) both}
+.page.active .grid > .card:nth-child(1),
+.page.active .grid-2 > .card:nth-child(1){animation-delay:0s}
+.page.active .grid > .card:nth-child(2),
+.page.active .grid-2 > .card:nth-child(2){animation-delay:.07s}
+.page.active .grid > .card:nth-child(3){animation-delay:.14s}
+.page.active .grid > .card:nth-child(4){animation-delay:.21s}
+#appShell .card{transition:transform .28s cubic-bezier(.2,.7,.25,1),box-shadow .28s ease,border-color .28s ease}
+#appShell .card:hover{transform:translateY(-4px);border-color:#c5ddcb;box-shadow:0 18px 38px rgba(23,65,39,.13)}
+#appShell .metric{animation:metric-arrive .55s cubic-bezier(.2,.8,.25,1) both}
+#appShell .metric-icon{transition:transform .3s ease,background .3s ease}
+#appShell .card:hover .metric-icon{transform:translateY(-2px) rotate(-5deg);background:#d9eedf}
+#appShell .top-nav button{transition:background .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease}
+#appShell .top-nav button.active{animation:nav-select .3s ease-out both}
+#appShell .top-nav button:hover:not(.active){transform:translateY(-2px)}
+#appShell .toggle-line{transition:background .2s ease,padding .2s ease}
+#appShell .toggle-line:hover{padding-left:8px;padding-right:8px;background:#f7fbf8}
+#appShell tbody tr{animation:dashboard-rise .38s ease-out both}
+#appShell tbody tr:nth-child(2){animation-delay:.035s}
+#appShell tbody tr:nth-child(3){animation-delay:.07s}
+#appShell tbody tr:nth-child(4){animation-delay:.105s}
+#appShell tbody tr:nth-child(5){animation-delay:.14s}
+#appShell tbody tr:nth-child(6){animation-delay:.175s}
+#appShell tbody tr:nth-child(7){animation-delay:.21s}
+#appShell tbody tr:nth-child(8){animation-delay:.245s}
+#appShell tbody tr:nth-child(9){animation-delay:.28s}
+#appShell tbody tr:nth-child(10){animation-delay:.315s}
+#appShell .plant-card .plant-badge{transition:transform .3s cubic-bezier(.2,.7,.25,1)}
+#appShell .plant-card:hover .plant-badge{transform:translateY(-4px) rotate(-7deg) scale(1.08)}
+#appShell .switch .slider,#appShell .switch .slider:before{transition:background .25s ease,transform .25s cubic-bezier(.2,.7,.25,1)}
+#appShell .account-status-dot{animation:status-glow 2.8s ease-in-out infinite}
+#appShell .demo-dot{animation:status-glow 2.8s ease-in-out infinite}
+.developer-modal.open .developer-modal-card{animation:modal-arrive .35s cubic-bezier(.2,.8,.25,1) both}
+@keyframes app-arrive{from{opacity:0}to{opacity:1}}
+@keyframes sidebar-arrive{from{opacity:.6;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes topbar-arrive{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nav-arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes metric-arrive{from{opacity:.4;transform:translateY(7px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nav-select{from{transform:scale(.97)}to{transform:scale(1)}}
+@keyframes modal-arrive{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes status-glow{0%,100%{box-shadow:0 0 0 2px rgba(116,211,155,.1)}50%{box-shadow:0 0 0 6px rgba(116,211,155,.2)}}
+@media(prefers-reduced-motion:reduce){
+  #appShell.is-authenticated,#appShell.is-authenticated *,
+  .developer-modal.open .developer-modal-card{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to garden system</a>
+<section id="authGate" aria-label="Account access">
+  <div class="auth-card">
+    <div class="auth-brand"><span class="auth-brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20v-8m0 4c-4 0-7-2.5-7-7 4.5 0 7 2.5 7 7Zm0-3c0-4 2.5-7 7-7 0 4.5-2.5 7-7 7Z"/></svg></span><div><h1>GreenFlow Irrigation</h1><p>The Developer</p></div></div>
+    <div class="auth-layout">
+    <div class="auth-main">
+    <form id="loginForm">
+      <h2>Sign in</h2>
+      <p>Sign in to access your garden data from any device.</p>
+      <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required maxlength="160" placeholder="you@example.com"></div>
+      <div class="field"><label for="loginPassword">Password</label><div class="password-row"><input id="loginPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Enter your password"><button class="password-toggle" type="button" aria-label="Show password" aria-controls="loginPassword" aria-pressed="false" onclick="togglePassword('loginPassword',this)"><svg class="icon eye-open" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><svg class="icon eye-closed hidden" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c5.5 0 9.5 7 9.5 7a15 15 0 0 1-3.1 3.8"/><path d="M6.6 6.6C4.1 8.3 2.5 12 2.5 12s4 7 9.5 7a10 10 0 0 0 3.2-.5"/></svg></button></div></div>
+      <div class="controls"><button type="submit">Sign in</button></div>
+      <p class="auth-error" id="loginError" role="alert"></p>
+      <div class="demo-divider"><span>or explore without an account</span></div>
+      <button class="demo-workspace-button" type="button" onclick="startDemoWorkspace()">Explore demo workspace</button>
+      <p class="demo-workspace-note">Demo edits are kept separately on this device.</p>
+      <p class="auth-notice" id="supabaseSetupNotice">Cloud sign-in is unavailable. Check your internet connection and reload.</p>
+      <div class="auth-switch">New to GreenFlow? <button type="button" onclick="showAuthForm('signup')">Create an account</button></div>
+    </form>
+    <form id="signupForm" class="hidden">
+      <h2>Create account</h2>
+      <p>Create an account to access your garden data across devices.</p>
+      <div class="field"><label for="signupName">Full name</label><input id="signupName" autocomplete="name" required maxlength="80" placeholder="Your name"></div>
+      <div class="field"><label for="signupEmail">Email address</label><input id="signupEmail" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com"></div>
+      <div class="field"><label for="signupPassword">Password</label><div class="password-row"><input id="signupPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="At least 8 characters" oninput="updatePasswordStrength(this.value)"></div><meter class="password-meter" id="passwordStrength" min="0" max="5" value="0" aria-label="Password strength"></meter><span id="passwordStrengthText" class="password-strength">Use 8 or more characters; a longer password is safer.</span></div>
+      <div class="field"><label for="signupConfirm">Confirm password</label><div class="password-row"><input id="signupConfirm" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="Enter the password again"><button class="password-toggle" type="button" aria-label="Show password" aria-controls="signupConfirm" aria-pressed="false" onclick="togglePassword('signupConfirm',this)"><svg class="icon eye-open" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><svg class="icon eye-closed hidden" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c5.5 0 9.5 7 9.5 7a15 15 0 0 1-3.1 3.8"/><path d="M6.6 6.6C4.1 8.3 2.5 12 2.5 12s4 7 9.5 7a10 10 0 0 0 3.2-.5"/></svg></button></div></div>
+      <div class="controls"><button type="submit">Create account</button></div>
+      <p class="auth-error" id="signupError" role="alert"></p>
+      <div class="auth-switch">Already registered? <button type="button" onclick="showAuthForm('login')">Sign in</button></div>
+    </form>
+    </div>
+    <aside class="auth-info" aria-label="Project introduction and objectives">
+      <span class="developer-chip">Project overview</span>
+      <h3>Introduction</h3>
+      <p>GreenFlow is a school garden irrigation management prototype developed to monitor simulated soil moisture and demonstrate how an automated watering system can support efficient garden care.</p>
+      <h3>Objectives</h3>
+      <ul>
+        <li>Monitor and manage soil moisture levels for school garden vegetables.</li>
+        <li>Demonstrate automatic and manual irrigation control.</li>
+        <li>Record watering activity and support garden maintenance.</li>
+        <li>Provide an accessible dashboard for practical system learning.</li>
+      </ul>
+      <h3>Developer</h3>
+      <button class="developer-profile-button" type="button" onclick="openDeveloperProfile()">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        <span>The Developer</span>
+      </button>
+      <button class="btn-outline proposal-open-button" type="button" onclick="window.location.href='ms-powerpoint:ofe|u|file:///C:/Users/ACER/OneDrive/Documents/akong%20ag%20se_send%20sa%20LMS/Automated_Irrigation_Proposal.pptx'">Ready to Present</button>
+      <a class="btn-outline proposal-open-button" href="./Automated_Irrigation_Written_Proposal.pdf">Open Written Proposal</a>
+    </aside>
+    </div>
+  </div>
+  <div class="developer-modal" id="developerModal" role="dialog" aria-modal="true" aria-labelledby="developerModalTitle">
+    <div class="developer-modal-card">
+      <button class="developer-modal-close" type="button" aria-label="Close developer profile" onclick="closeDeveloperProfile()">×</button>
+      <div class="developer-modal-header">
+        <img class="developer-modal-photo" src="assets/profile-photo.jpeg" alt="Formal profile photo of Maicris Monte De Ramos">
+        <div><span class="developer-chip">Developer profile</span><h2 id="developerModalTitle">Maicris Monte De Ramos</h2><p>Web Developer · The Developer</p></div>
+      </div>
+      <div class="profile-grid">
+        <div class="card profile-content">
+          <h4>About the developer</h4>
+          <p>I am Maicris Monte De Ramos, a web developer who created GreenFlow as a practical school garden irrigation management system. I focus on building clear, responsive, and user-friendly web applications.</p>
+        </div>
+        <div class="card profile-content">
+          <h4>Project objectives</h4>
+          <ul class="profile-list">
+            <li>Monitor simulated soil moisture and pump activity.</li>
+            <li>Provide automatic and manual irrigation demonstrations.</li>
+            <li>Manage vegetables and garden bed records.</li>
+            <li>Maintain watering history and downloadable reports.</li>
+            <li>Create a practical and accessible learning tool for the school community.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card profile-content" style="margin-top:16px">
+        <h4>Introduction</h4>
+        <p>This project explores how digital monitoring and simple irrigation controls can help manage a school garden. It combines an accessible dashboard with simulated readings, reports, and account-based data management.</p>
+      </div>
+      <div class="card profile-content" style="margin-top:16px">
+        <h4>Certificates</h4>
+        <div class="certificate-grid">
+          <div class="certificate-card"><img src="assets/certificate-1.png" alt="Certificate 1 of Maicris Monte De Ramos"><p>Certificate 1</p></div>
+          <div class="certificate-card"><img src="assets/certificate-2.png" alt="Certificate 2 of Maicris Monte De Ramos"><p>Certificate 2</p></div>
+          <div class="certificate-card"><img src="assets/certificate-3.png" alt="Certificate 3 of Maicris Monte De Ramos"><p>Certificate 3</p></div>
+          <div class="certificate-card"><img src="assets/certificate-4.png" alt="Certificate 4 of Maicris Monte De Ramos"><p>Certificate 4</p></div>
+          <div class="certificate-card"><img src="assets/certificate-5.png" alt="Certificate 5 of Maicris Monte De Ramos"><p>Certificate 5</p></div>
+          <div class="certificate-card"><img src="assets/certificate-6.png" alt="Certificate 6 of Maicris Monte De Ramos"><p>Certificate 6</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="layout" id="appShell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-title"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20v-8m0 4c-4 0-7-2.5-7-7 4.5 0 7 2.5 7 7Zm0-3c0-4 2.5-7 7-7 0 4.5-2.5 7-7 7Z"/></svg></div><h1>GreenFlow Irrigation</h1><small>School Garden System</small></div></div>
+    <div class="sidebar-account" aria-label="Signed-in account">
+      <div class="account-panel">
+        <span class="account-avatar" id="signedInAvatar" aria-hidden="true">?</span>
+        <div class="account-details">
+          <span class="account-label">Signed in</span>
+          <strong id="signedInName"></strong>
+          <span class="account-status"><span class="account-status-dot" aria-hidden="true"></span><span id="signedInStatusText">Active session</span></span>
+        </div>
+      </div>
+      <button class="sidebar-logout" type="button" onclick="logout()"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg><span>Sign out</span></button>
+    </div>
+    <div class="sidebar-note"><strong>Project location</strong><br>The Developer<br><br><span>Prototype mode: readings and pump actions are simulated.</span></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-main">
+        <div><h2 id="topTitle">Dashboard</h2><p id="todayText">School Garden · Automated Irrigation</p></div>
+        <div class="topbar-actions"><div class="demo-pill"><span class="demo-dot" aria-hidden="true"></span>SIMULATION MODE</div></div>
+      </div>
+      <nav class="top-nav" aria-label="Main navigation">
+        <button class="active" data-page="dashboard" aria-current="page"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span>Dashboard</span></button>
+        <button data-page="plants"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4c-8 0-13 3.5-13 9a5 5 0 0 0 5 5c5.5 0 8-6 8-14Z"/><path d="M4 21c3-5 6-8 11-11"/></svg><span>Vegetable Management</span></button>
+        <button data-page="irrigation"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3s7 7.3 7 12a7 7 0 0 1-14 0c0-4.7 7-12 7-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg><span>Irrigation Control</span></button>
+        <button data-page="history"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Watering History</span></button>
+        <button data-page="reports"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19.5h16"/><rect x="6" y="11" width="3" height="6" rx=".5"/><rect x="11" y="7" width="3" height="10" rx=".5"/><rect x="16" y="4" width="3" height="13" rx=".5"/></svg><span>Reports</span></button>
+      </nav>
+    </header>
+
+    <main class="content" id="mainContent">
+      <section class="page active" id="page-dashboard">
+        <div class="page-head"><div><h3>Garden overview</h3><p>Check simulated soil moisture, pump status, and garden activity.</p></div><div class="right"><button class="btn-outline" onclick="simulateDry()">Test dry soil</button><button class="btn-outline dashboard-settings" data-page="settings"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2 1-.9 1.6-1.5-.5a8 8 0 0 1-1.7 1l-.2 1.6h-1.9l-.3-1.6a8 8 0 0 1-1.8-.1l-.9 1.3-1.7-.8.4-1.6a8 8 0 0 1-1.2-1.4l-1.6.1-.6-1.8 1.4-.8a8 8 0 0 1 0-1.9l-1.4-.9.7-1.7 1.6.3a8 8 0 0 1 1.3-1.3l-.2-1.6 1.8-.7.8 1.4a8 8 0 0 1 1.9 0l.9-1.4 1.7.8-.3 1.6a8 8 0 0 1 1.3 1.3l1.6-.2.7 1.8-1.4.8a8 8 0 0 1 .1 1.9l1.4.8-.8 1.7-1.6-.4a8 8 0 0 1-1.3 1.3"/></svg><span>Settings</span></button></div></div>
+        <div class="notice" id="dashboardRecommendation" role="status">Moisture is between your configured thresholds.</div>
+        <div class="grid">
+          <div class="card"><div class="metric-label">Soil moisture <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s7 7.3 7 12a7 7 0 0 1-14 0c0-4.7 7-12 7-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg></span></div><div class="metric" id="dashMoisture">55%</div><div class="bar" id="dashMoistureBar" role="progressbar" aria-label="Simulated soil moisture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><span id="dashBar"></span></div><span class="status" id="dashSoilStatus">Moderate</span><p class="metric-foot">Simulated reading</p></div>
+          <div class="card"><div class="metric-label">Pump status <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9h12v11M9 9V5h6v4M9 13h6"/><path d="M12 13v4m-2-2 2 2 2-2"/></svg></span></div><div class="metric" id="dashPump">OFF</div><span class="status neutral" id="dashPumpBadge">Standby</span><p class="metric-foot" id="dashPumpNote">No watering currently simulated</p></div>
+          <div class="card"><div class="metric-label">Vegetable types <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4c-8 0-13 3.5-13 9a5 5 0 0 0 5 5c5.5 0 8-6 8-14Z"/><path d="M4 21c3-5 6-8 11-11"/></svg></span></div><div class="metric" id="dashPlantCount">3</div><p class="metric-foot">Managed in this garden</p></div>
+          <div class="card"><div class="metric-label">Watering starts <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/><path d="M8 13h3m-3 3h6"/></svg></span></div><div class="metric" id="dashEvents">0</div><p class="metric-foot">Saved event history</p></div>
+        </div>
+        <div class="grid-2" style="margin-top:16px">
+          <div class="card"><h4>Current irrigation settings</h4><div class="toggle-line"><div><strong>Automatic mode</strong><p>Automatically simulates watering based on moisture thresholds.</p></div><span class="status" id="dashAuto">ON</span></div><div class="toggle-line"><div><strong>Dry threshold</strong><p>Watering starts at or below this level.</p></div><strong id="dashDry">35%</strong></div><div class="toggle-line"><div><strong>Target moisture</strong><p>Watering stops at or above this level.</p></div><strong id="dashTarget">60%</strong></div><div class="controls"><button onclick="navigate('irrigation')">Open irrigation controls</button></div></div>
+          <div class="card"><h4>Recent activity</h4><div id="recentActivity" class="muted">No events yet. Use “Test dry soil” to try the simulation.</div><div class="controls"><button class="btn-light" onclick="navigate('history')">View full history</button></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-plants">
+        <div class="page-head"><div><h3>Vegetable management</h3><p>Add, edit, and remove vegetable types and garden bed locations.</p></div><button onclick="openPlantForm()"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add vegetable</span></button></div>
+        <div class="card hidden" id="plantFormCard"><h4 id="plantFormTitle">Add a vegetable</h4><form id="plantForm"><input id="plantId" type="hidden"><div class="plant-preview" id="plantPreview"><span class="plant-badge plant-preview-badge" id="plantPreviewBadge" aria-hidden="true">🌱</span><div><strong id="plantPreviewName">Vegetable picture</strong><p class="muted small" id="plantPreviewText">Choose or type a vegetable name to show its picture.</p></div></div><div class="form-grid"><div class="field"><label for="plantPreset">Choose vegetable</label><select id="plantPreset" onchange="applyPlantPreset(this.value)"><option value="">Select a vegetable (with picture)</option><option value="Pechay">Pechay</option><option value="Tomato">Tomato</option><option value="Eggplant">Eggplant</option><option value="Okra">Okra</option><option value="Chili">Chili / Sili</option><option value="String Beans">Sitaw / String Beans</option><option value="Squash">Kalabasa / Squash</option><option value="Ampalaya">Ampalaya / Bitter Gourd</option><option value="Cucumber">Cucumber / Pipino</option><option value="Kangkong">Kangkong</option><option value="Lettuce">Lettuce</option><option value="Cabbage">Cabbage / Repolyo</option><option value="Carrot">Carrot</option><option value="Onion">Onion / Sibuyas</option><option value="Garlic">Garlic / Bawang</option><option value="Potato">Potato</option><option value="Corn">Corn / Mais</option><option value="Ginger">Ginger / Luya</option><option value="Radish">Radish / Labanos</option><option value="__other">Other (type your own name)</option></select></div><div class="field"><label for="plantName">Vegetable name *</label><input id="plantName" required maxlength="60" placeholder="e.g., Pechay" oninput="syncPlantPreset();updatePlantPreview()"></div><div class="field"><label for="plantBed">Garden bed / location *</label><input id="plantBed" required maxlength="80" placeholder="e.g., Garden Bed 1"></div><div class="field"><label for="plantDate">Planting date</label><input id="plantDate" type="date"></div><div class="field"><label for="plantNotes">Notes</label><input id="plantNotes" maxlength="160" placeholder="e.g., Water in the morning"></div></div><div class="controls"><button type="button" class="btn-light" onclick="closePlantForm()">Cancel</button><button type="submit">Save vegetable</button></div></form></div>
+        <div class="section-row"><h4>Garden plants</h4><input class="search" id="plantSearch" style="max-width:270px" placeholder="Search vegetables..." oninput="renderPlants()"></div>
+        <div id="plantCards" class="grid"></div>
+        <div class="card" style="margin-top:16px"><h4>Plant records</h4><div class="table-wrap"><table><thead><tr><th>Vegetable</th><th>Location</th><th>Planting date</th><th>Notes</th><th>Actions</th></tr></thead><tbody id="plantRows"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-irrigation">
+        <div class="page-head"><div><h3>Irrigation control</h3><p>Adjust the demonstration settings and test automatic watering logic.</p></div><span class="status warn">Simulation only</span></div>
+        <div class="grid-2">
+          <div class="card"><h4>Moisture simulator</h4><div class="metric" id="controlMoisture">55%</div><div class="bar" id="controlMoistureBar" role="progressbar" aria-label="Simulated soil moisture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><span id="controlBar"></span></div><span id="controlSoil" class="status">Moderate</span><p class="muted">Change the simulated moisture value to test how the system responds. This is not a real sensor reading.</p><div class="field"><label for="moistureSlider">Set simulated soil moisture</label><input id="moistureSlider" type="range" min="0" max="100" value="55" oninput="setMoistureFromSlider(this.value)"><output id="moistureValue" for="moistureSlider" aria-live="polite">55%</output></div><div class="progress-note"><span>0% · Dry</span><span>100% · Very moist</span></div><div class="controls"><button class="btn-light" onclick="changeMoisture(-10)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span>Make drier</span></button><button class="btn-light" onclick="changeMoisture(10)"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add moisture</span></button><button class="btn-outline" onclick="randomMoisture()">Random test</button></div></div>
+          <div class="card"><h4>Pump simulation</h4><div class="metric" id="controlPump">OFF</div><span id="controlPumpBadge" class="status neutral">Standby</span><p id="controlPumpText" class="muted">Pump simulation is off.</p><div class="controls"><button id="manualStart" onclick="manualPump(true)">Start pump simulation</button><button id="manualStop" class="btn-light" onclick="manualPump(false)">Stop pump simulation</button></div><div class="notice warn">Manual control only changes the on-screen simulation. It cannot start or stop a physical pump.</div></div>
+        </div>
+        <div class="card" style="margin-top:16px"><h4>Automatic control</h4><div class="toggle-line"><div><strong>Automatic mode</strong><p>When ON, moisture thresholds determine the simulated pump state.</p></div><label class="switch"><input id="autoToggle" type="checkbox" checked onchange="setAutomatic(this.checked)"><span class="slider"></span></label></div><div class="form-grid" style="margin-top:16px"><div class="field"><label for="dryThreshold">Dry threshold (%)</label><input id="dryThreshold" type="number" min="0" max="95" value="35"></div><div class="field"><label for="targetMoisture">Target moisture (%)</label><input id="targetMoisture" type="number" min="5" max="100" value="60"></div></div><div class="controls"><button class="btn-outline" onclick="resetMoisture()">Reset moisture to 55%</button><button onclick="saveIrrigationSettings()">Save irrigation settings</button></div><p class="muted">The target must be higher than the dry threshold. These values are demonstration settings, not agricultural advice for every crop.</p></div>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="page-head"><div><h3>Watering history</h3><p>Review simulated pump starts, stops, and settings changes.</p></div><div class="right"><button class="btn-outline" onclick="exportCSV()">Export CSV</button><button class="btn-danger" onclick="clearHistory()">Clear history</button></div></div>
+        <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px"><div class="card"><div class="metric-label">Pump starts recorded</div><div class="metric" id="historyStarts">0</div></div><div class="card"><div class="metric-label">Total activity records</div><div class="metric" id="historyTotal">0</div></div></div>
+        <div class="card"><div class="section-row" style="margin-top:0"><h4>Activity records</h4><select id="historyFilter" style="max-width:210px;padding:10px;border:1px solid #ccd9ce;border-radius:8px" onchange="renderHistory()"><option value="all">All events</option><option value="start">Pump started</option><option value="stop">Pump stopped</option><option value="settings">Settings changed</option><option value="plant">Plant records</option></select></div><div class="table-wrap"><table><thead><tr><th>Date and time</th><th>Event</th><th>Moisture</th><th>Mode</th><th>Details</th></tr></thead><tbody id="historyRows"></tbody></table></div><div class="empty hidden" id="historyEmpty">No matching records yet.</div></div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-head"><div><h3>Reports and summary</h3><p>Review current prototype status and export records for your project documentation.</p></div><button onclick="exportCSV()">Download history CSV</button></div>
+        <div class="grid">
+          <div class="card"><div class="metric-label">Vegetable types</div><div class="metric" id="reportPlants">3</div><p class="metric-foot">Current saved plant records</p></div>
+          <div class="card"><div class="metric-label">Pump starts</div><div class="metric" id="reportStarts">0</div><p class="metric-foot">Simulation events only</p></div>
+          <div class="card"><div class="metric-label">Current moisture</div><div class="metric" id="reportMoisture">55%</div><p class="metric-foot">Simulated percentage</p></div>
+          <div class="card"><div class="metric-label">Automatic mode</div><div class="metric" id="reportAuto">ON</div><p class="metric-foot">Current setting</p></div>
+        </div>
+        <div class="grid-2" style="margin-top:16px">
+          <div class="card"><h4>Recent simulated moisture readings</h4><p class="muted">A small visual record of recent moisture values captured during this browser session.</p><div class="chart" id="moistureChart" role="img" aria-label="Recent simulated moisture readings"></div><p class="muted">No sensor data is collected from real soil.</p></div>
+          <div class="card"><h4>System summary</h4><div class="toggle-line"><div><strong>Project location</strong><p>Configured project site</p></div><span class="small" id="reportLocation">The Developer</span></div><div class="toggle-line"><div><strong>Pump stops</strong><p>Recorded simulation stops</p></div><span class="small" id="reportStops">0</span></div><div class="toggle-line"><div><strong>Last recorded activity</strong><p id="reportLastEvent">No activity recorded</p></div></div><div class="toggle-line"><div><strong>System type</strong><p>Browser-based simulation</p></div><span class="small">Web app</span></div><div class="toggle-line"><div><strong>Data storage</strong><p>Cloud for accounts; local for demo</p></div><span class="small">Supabase</span></div><div class="toggle-line"><div><strong>Physical hardware</strong><p>Not connected</p></div><span class="status warn">Demo</span></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-head"><div><h3>System settings</h3><p>Manage project information, demo behavior, and saved garden data.</p></div></div>
+        <div class="grid-2">
+          <div class="card"><h4>Project information</h4><form id="projectForm"><div class="field"><label for="projectName">System name</label><input id="projectName" maxlength="100" value="Automated Irrigation Management System"></div><div class="field" style="margin-top:13px"><label for="projectLocation">Project location</label><input id="projectLocation" maxlength="160" value="The Developer"></div><div class="controls"><button type="submit">Save project information</button></div></form></div>
+          <div class="card"><h4>Demo options</h4><div class="toggle-line"><div><strong>Automatic moisture increase</strong><p>When simulated pump is ON, moisture gradually rises.</p></div><label class="switch"><input id="autoIncrease" type="checkbox" checked><span class="slider"></span></label></div>          <div class="toggle-line"><div><strong>Dry-soil alarm sound</strong><p>Repeat a siren continuously while simulated soil remains dry.</p></div><label class="switch"><input id="dryAlarmEnabled" type="checkbox" checked><span class="slider"></span></label></div><div class="toggle-line"><div><strong>Data persistence</strong><p>Signed-in garden data syncs online; demo changes stay in this browser.</p></div><span class="status">Enabled</span></div><div class="controls"><button class="btn-outline" onclick="testDryAlarm()">Test alarm sound</button><button class="btn-outline" onclick="downloadBackup()">Export backup JSON</button><button class="btn-danger" onclick="resetAll()">Reset garden data</button></div><p class="muted">Reset removes all garden records from the current account, or demo records from this browser. Export a backup first if you need them.</p></div>
+        </div>
+        <div class="notice"><strong>Privacy and limitations:</strong> Signed-in garden data is stored in Supabase and protected by per-user access policies; demo data stays in this browser. Use a unique password and do not store sensitive personal information in this prototype.</div>
+      </section>
+
+    </main>
+    <footer class="footer">Automated Irrigation Management System · Capstone prototype · Simulation only</footer>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const DEMO_STORAGE_KEY = "greenflow_demo_workspace_v1";
+const SUPABASE_URL = "https://theszywtulehmgqaoiao.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Gjj09iHF_odA7eoCLDvIFA_0sc4sUIM";
+let supabaseClient = null;
+let supabaseInitError = null;
+try {
+  if (window.supabase) {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+} catch (error) {
+  supabaseInitError = error;
+  console.error("Supabase configuration failed:", error);
+}
+const supabaseSetupNotice = document.getElementById("supabaseSetupNotice");
+supabaseSetupNotice.classList.toggle("hidden", Boolean(supabaseClient));
+if (!window.supabase) {
+  supabaseSetupNotice.textContent = "Supabase library failed to load. Check your internet connection and reload.";
+} else if (supabaseInitError) {
+  supabaseSetupNotice.textContent = "Supabase configuration error: " + supabaseInitError.message;
+}
+const defaultState = {
+  moisture:55, automatic:true, pump:false, dry:35, target:60, autoIncrease:true, dryAlarmEnabled:true, moistureSamples:[55],
+  plants:[
+    {id:1,name:"Pechay",bed:"Garden Bed 1",date:"",notes:"Leafy vegetable"},
+    {id:2,name:"Tomato",bed:"Garden Bed 2",date:"",notes:"Check soil moisture regularly"},
+    {id:3,name:"Eggplant",bed:"Garden Bed 3",date:"",notes:"Vegetable garden"}
+  ],
+  events:[], projectName:"Automated Irrigation Management System",
+  projectLocation:"The Developer", nextId:4
+};
+let state = clone(defaultState);
+let moistureSamples = state.moistureSamples;
+let toastTimer;
+let irrigationTimer = null;
+let currentUser = null;
+let isDemoWorkspace = false;
+let dryAlarmWasActive=false;
+let audioContext=null;
+let dryAlarmTimer=null;
+let saveTimer=null;
+let pendingCloudSave=null;
+let cloudSaveChain=Promise.resolve();
+function clone(obj){return JSON.parse(JSON.stringify(obj))}
+function showAuthForm(mode){
+  const signup=mode==="signup";
+  document.getElementById("loginForm").classList.toggle("hidden",signup);
+  document.getElementById("signupForm").classList.toggle("hidden",!signup);
+  document.getElementById("loginError").textContent="";
+  document.getElementById("signupError").textContent="";
+  document.querySelectorAll(".password-toggle").forEach(button=>{
+    const input=document.getElementById(button.getAttribute("aria-controls"));
+    input.type="password";setPasswordToggleState(button,false);
+  });
+  updatePasswordStrength(document.getElementById("signupPassword").value);
+  document.getElementById(signup?"signupName":"loginEmail").focus();
+}
+function openDeveloperProfile(){
+  const modal=document.getElementById("developerModal");
+  modal.classList.add("open");
+  document.body.style.overflow="hidden";
+  modal.querySelector(".developer-modal-close").focus();
+}
+function closeDeveloperProfile(){
+  const modal=document.getElementById("developerModal");
+  modal.classList.remove("open");
+  document.body.style.overflow="";
+  document.querySelector(".developer-profile-button").focus();
+}
+document.getElementById("developerModal").addEventListener("click",e=>{
+  if(e.target.id==="developerModal")closeDeveloperProfile();
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&document.getElementById("developerModal").classList.contains("open"))closeDeveloperProfile();
+});
+function togglePassword(id,button){
+  const input=document.getElementById(id),show=input.type==="password";
+  input.type=show?"text":"password";
+  setPasswordToggleState(button,show);
+}
+function setPasswordToggleState(button,isVisible){
+  button.querySelector(".eye-open").classList.toggle("hidden",isVisible);
+  button.querySelector(".eye-closed").classList.toggle("hidden",!isVisible);
+  button.setAttribute("aria-label",isVisible?"Hide password":"Show password");
+  button.setAttribute("aria-pressed",String(isVisible));
+}
+function updatePasswordStrength(value){
+  const score=[value.length>=8,value.length>=12,/[a-z]/.test(value)&&/[A-Z]/.test(value),/\d/.test(value),/[^A-Za-z0-9]/.test(value)].filter(Boolean).length;
+  document.getElementById("passwordStrength").value=score;
+  document.getElementById("passwordStrengthText").textContent=score===0?"Use 8 or more characters; a longer password is safer.":score<=1?"Weak — use a longer password.":score<=2?"Fair — add length and variety.":score<=4?"Good — consider making it longer.":"Strong password.";
+}
+function setAuthError(id,message){document.getElementById(id).textContent=message}
+function normalizeState(saved){
+  if(!saved||typeof saved!=="object"||Array.isArray(saved))throw new Error("Saved workspace data is invalid.");
+  return {...clone(defaultState),...saved,
+    plants:Array.isArray(saved.plants)?saved.plants:clone(defaultState.plants),
+    events:Array.isArray(saved.events)?saved.events:[],
+    autoIncrease:typeof saved.autoIncrease==="boolean"?saved.autoIncrease:true,
+    dryAlarmEnabled:typeof saved.dryAlarmEnabled==="boolean"?saved.dryAlarmEnabled:true,
+    moistureSamples:Array.isArray(saved.moistureSamples)?saved.moistureSamples.filter(v=>Number.isFinite(v)&&v>=0&&v<=100).slice(-12):(Number.isFinite(saved.moisture)?[saved.moisture]:[55])};
+}
+async function startSession(user){
+  if(!supabaseClient)throw new Error("Cloud sign-in is not configured. Reload the page and try again.");
+  const errorId=document.getElementById("signupForm").classList.contains("hidden")?"loginError":"signupError";
+  let accountState;
+  try{
+    const {data,error}=await supabaseClient.from("garden_states").select("state").eq("user_id",user.id).maybeSingle();
+    if(error)throw error;
+    accountState=data?normalizeState(data.state):clone(defaultState);
+  }catch(error){
+    console.error("Could not load cloud garden data:",error);
+    setAuthError(errorId,"Unable to load your cloud garden data. Check the garden_states table, its access policies, and your connection.");
+    return false;
+  }
+  const name=user.user_metadata?.full_name||user.email||"User";
+  currentUser={id:user.id,name,email:user.email||""};
+  isDemoWorkspace=false;
+  state=accountState;
+  moistureSamples=state.moistureSamples;
+  document.querySelector(".account-label").textContent="Signed in";
+  document.getElementById("signedInName").textContent=name;
+  document.getElementById("signedInAvatar").textContent=name.trim().charAt(0).toUpperCase()||"?";
+  document.getElementById("signedInStatusText").textContent="User";
+  document.getElementById("authGate").classList.add("hidden");
+  document.getElementById("appShell").classList.add("is-authenticated");
+  init();
+  return true;
+}
+function startDemoWorkspace(){
+  let demoState;
+  try{
+    const raw=localStorage.getItem(DEMO_STORAGE_KEY);
+    demoState=raw===null?clone(defaultState):normalizeState(JSON.parse(raw));
+  }catch(error){
+    setAuthError("loginError",error.message==="Saved workspace data is invalid."?error.message:"Unable to open the demo workspace. Check browser storage and try again.");
+    return;
+  }
+  currentUser=null;
+  isDemoWorkspace=true;
+  state=demoState;
+  moistureSamples=state.moistureSamples;
+  document.querySelector(".account-label").textContent="Demo workspace";
+  document.getElementById("signedInName").textContent="Guest";
+  document.getElementById("signedInAvatar").textContent="G";
+  document.getElementById("signedInStatusText").textContent="Saved on this device";
+  document.getElementById("authGate").classList.add("hidden");
+  document.getElementById("appShell").classList.add("is-authenticated");
+  init();
+  showToast("Demo workspace opened. Changes are saved separately on this device.");
+}
+async function logout(){
+  try{
+    await flushCloudSave();
+    if(currentUser){
+      const {error}=await supabaseClient.auth.signOut();
+      if(error)throw error;
+    }
+  }catch(error){
+    console.error("Could not sign out cleanly:",error);
+    setAuthError("loginError","Could not complete sign-out or sync your latest changes. Check your connection and try again.");
+    return;
+  }
+  currentUser=null;
+  isDemoWorkspace=false;
+  clearInterval(irrigationTimer);irrigationTimer=null;
+  clearInterval(clockTimer);clockTimer=null;
+  stopDryAlarm();
+  state=clone(defaultState);
+  moistureSamples=state.moistureSamples;
+  closePlantForm();
+  document.getElementById("plantSearch").value="";
+  document.getElementById("historyFilter").value="all";
+  document.getElementById("projectName").value=state.projectName;
+  document.getElementById("projectLocation").value=state.projectLocation;
+  document.getElementById("autoIncrease").checked=state.autoIncrease;
+  document.getElementById("dryAlarmEnabled").checked=state.dryAlarmEnabled;
+  document.querySelector(".brand h1").textContent=state.projectName;
+  document.querySelector(".sidebar-note").innerHTML="<strong>Project location</strong><br>"+esc(state.projectLocation)+"<br><br><span>Prototype mode: readings and pump actions are simulated.</span>";
+  document.getElementById("todayText").textContent=state.projectLocation+" · "+new Date().toLocaleDateString();
+  document.getElementById("signedInName").textContent="";
+  document.querySelector(".account-label").textContent="Signed in";
+  document.getElementById("signedInAvatar").textContent="?";
+  document.getElementById("signedInStatusText").textContent="Active session";
+  render();
+  document.getElementById("appShell").classList.remove("is-authenticated");
+  document.getElementById("authGate").classList.remove("hidden");
+  document.getElementById("loginForm").reset();
+  document.getElementById("signupForm").reset();
+  showAuthForm("login");
+}
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  setAuthError("loginError","");
+  const submitButton=e.submitter||e.currentTarget.querySelector('button[type="submit"]');
+  submitButton.disabled=true;
+  const email=document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password=document.getElementById("loginPassword").value;
+  try{
+    if(!supabaseClient)throw new Error("Cloud sign-in is unavailable. Check your internet connection and reload.");
+    const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    if(!data.user)throw new Error("Sign-in succeeded but no user was returned.");
+    await startSession(data.user);
+  }catch(error){
+    console.error("Sign-in failed:",error);
+    setAuthError("loginError",error.message||"Unable to sign in. Check your connection and try again.");
+  }finally{
+    submitButton.disabled=false;
+  }
+});
+document.getElementById("signupForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  setAuthError("signupError","");
+  const name=document.getElementById("signupName").value.trim();
+  const email=document.getElementById("signupEmail").value.trim().toLowerCase();
+  const password=document.getElementById("signupPassword").value;
+  const confirmation=document.getElementById("signupConfirm").value;
+  if(password.length<8){setAuthError("signupError","Use a password with at least 8 characters.");return}
+  if(password!==confirmation){setAuthError("signupError","The passwords do not match.");return}
+  const submitButton=e.submitter||e.currentTarget.querySelector('button[type="submit"]');
+  submitButton.disabled=true;
+  try{
+    if(!supabaseClient)throw new Error("Cloud sign-in is unavailable. Check your internet connection and reload.");
+    const {data,error}=await supabaseClient.auth.signUp({
+      email,
+      password,
+      options:{data:{full_name:name}}
+    });
+    if(error)throw error;
+    if(!data.session||!data.user){
+      setAuthError("signupError","Account created. Check your email to confirm it, then sign in.");
+      return;
+    }
+    if(await startSession(data.user))showToast("Account created and signed in.");
+  }catch(error){
+    console.error("Account creation failed:",error);
+    setAuthError("signupError",error.message||"Unable to create an account. Check your connection and try again.");
+  }finally{
+    submitButton.disabled=false;
+  }
+});
+async function restoreSession(){
+  if(!supabaseClient)return;
+  try{
+    const {data,error}=await supabaseClient.auth.getSession();
+    if(error)throw error;
+    if(data.session)await startSession(data.session.user);
+  }catch(error){
+    console.error("Could not restore Supabase session:",error);
+    setAuthError("loginError","Unable to restore your sign-in. Check your connection and sign in again.");
+  }
+}
+async function writeCloudState(userId,snapshot){
+  const {error}=await supabaseClient.from("garden_states").upsert({
+    user_id:userId,
+    state:snapshot,
+    updated_at:new Date().toISOString()
+  },{onConflict:"user_id"});
+  if(error)throw error;
+}
+async function drainCloudSave(){
+  if(!pendingCloudSave)return;
+  const pending=pendingCloudSave;
+  pendingCloudSave=null;
+  cloudSaveChain=cloudSaveChain.catch(()=>{}).then(()=>writeCloudState(pending.userId,pending.state));
+  try{
+    await cloudSaveChain;
+  }catch(error){
+    if(!pendingCloudSave)pendingCloudSave=pending;
+    console.error("Cloud garden save failed:",error);
+    showToast("Cloud save failed. Check your connection and Supabase access policies.");
+    throw error;
+  }
+}
+async function flushCloudSave(){
+  clearTimeout(saveTimer);
+  saveTimer=null;
+  await drainCloudSave();
+  await cloudSaveChain;
+}
+function saveState(){
+  if(!currentUser&&!isDemoWorkspace)return;
+  if(isDemoWorkspace){
+    try{localStorage.setItem(DEMO_STORAGE_KEY,JSON.stringify(state))}
+    catch(e){showToast("Browser storage is unavailable; changes may not persist.")}
+    return;
+  }
+  pendingCloudSave={userId:currentUser.id,state:clone(state)};
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>drainCloudSave().catch(()=>{}),400);
+}
+window.addEventListener("online",()=>{
+  if(currentUser&&pendingCloudSave)drainCloudSave().catch(()=>{});
+});
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showToast(message){
+  const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
+}
+function navigate(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
+  document.querySelectorAll("[data-page]").forEach(b=>{
+    const active=b.dataset.page===page;
+    b.classList.toggle("active",active);
+    if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+  });
+  const names={dashboard:"Dashboard",plants:"Vegetable Management",irrigation:"Irrigation Control",history:"Watering History",reports:"Reports",settings:"Settings"};
+  document.getElementById("topTitle").textContent=names[page]||"Dashboard";
+  if(page==="plants")renderPlants();
+  if(page==="history")renderHistory();
+  if(page==="reports")renderReports();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+function soilLabel(v){return v<=state.dry?"Dry":v<state.target?"Moderate":"Moist"}
+function soilClass(v){return v<=state.dry?"bad":v<state.target?"warn":""}
+function addEvent(type,details){
+  state.events.unshift({id:Date.now()+Math.random(),time:new Date().toISOString(),type,moisture:state.moisture,mode:state.automatic?"Automatic":"Manual",details});
+  if(state.events.length>1000)state.events.length=1000;
+}
+function setPump(on,reason=""){
+  if(state.pump===on)return;
+  state.pump=on;
+  addEvent(on?"start":"stop",reason||(on?"Pump simulation started":"Pump simulation stopped"));
+}
+function playDryAlarmBurst(){
+  if(!state.dryAlarmEnabled || !audioContext)return;
+  try{
+    if(audioContext.state==="suspended")audioContext.resume();
+    const now=audioContext.currentTime;
+    [880,660,880,660].forEach((frequency,index)=>{
+      const oscillator=audioContext.createOscillator();
+      const gain=audioContext.createGain();
+      oscillator.type="square";
+      oscillator.frequency.setValueAtTime(frequency,now+index*.32);
+      gain.gain.setValueAtTime(.0001,now+index*.32);
+      gain.gain.exponentialRampToValueAtTime(.12,now+index*.32+.02);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+index*.32+.26);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(now+index*.32);
+      oscillator.stop(now+index*.32+.27);
+    });
+  }catch(error){
+    showToast("Dry-soil alarm could not play in this browser.");
+  }
+}
+function stopDryAlarm(){
+  if(dryAlarmTimer){
+    clearInterval(dryAlarmTimer);
+    dryAlarmTimer=null;
+  }
+  dryAlarmWasActive=false;
+}
+function startDryAlarm(){
+  if(!state.dryAlarmEnabled || dryAlarmTimer)return;
+  try{
+    if(!audioContext){
+      const AudioCtx=window.AudioContext||window.webkitAudioContext;
+      if(!AudioCtx)return;
+      audioContext=new AudioCtx();
+    }
+    if(audioContext.state==="suspended")audioContext.resume();
+    playDryAlarmBurst();
+    dryAlarmTimer=setInterval(playDryAlarmBurst,1800);
+  }catch(error){
+    showToast("Dry-soil alarm could not play in this browser.");
+  }
+}
+function testDryAlarm(){
+  state.dryAlarmEnabled=true;
+  document.getElementById("dryAlarmEnabled").checked=true;
+  try{
+    if(!audioContext){
+      const AudioCtx=window.AudioContext||window.webkitAudioContext;
+      if(!AudioCtx)return;
+      audioContext=new AudioCtx();
+    }
+    if(audioContext.state==="suspended")audioContext.resume();
+    playDryAlarmBurst();
+  }catch(error){
+    showToast("Dry-soil alarm could not play in this browser.");
+    return;
+  }
+  showToast("Dry-soil alarm test played.");
+}
+function checkDryAlarm(){
+  const isDry=state.moisture<=state.dry;
+  if(isDry&&!dryAlarmWasActive){
+    startDryAlarm();
+  }else if(!isDry&&dryAlarmWasActive){
+    stopDryAlarm();
+  }
+  dryAlarmWasActive=isDry;
+}
+function evaluateAutomatic(){
+  checkDryAlarm();
+  if(!state.automatic){return}
+  if(state.moisture<=state.dry)setPump(true,"Automatic watering simulation started: soil at or below dry threshold");
+  else if(state.moisture>=state.target)setPump(false,"Automatic watering simulation stopped: target moisture reached");
+}
+function recordMoisture(){moistureSamples.push(state.moisture);if(moistureSamples.length>12)moistureSamples.shift();state.moistureSamples=moistureSamples.slice()}
+function render(){
+  const v=state.moisture, label=soilLabel(v), cls=soilClass(v);
+  ["dashMoisture","controlMoisture","reportMoisture"].forEach(id=>document.getElementById(id).textContent=v+"%");
+  ["dashBar","controlBar"].forEach(id=>document.getElementById(id).style.width=v+"%");
+  ["dashMoistureBar","controlMoistureBar"].forEach(id=>document.getElementById(id).setAttribute("aria-valuenow",v));
+  ["dashSoilStatus","controlSoil"].forEach(id=>{const e=document.getElementById(id);e.textContent=label;e.className="status "+cls});
+  ["dashPump","controlPump"].forEach(id=>document.getElementById(id).textContent=state.pump?"ON":"OFF");
+  ["dashPumpBadge","controlPumpBadge"].forEach(id=>{const e=document.getElementById(id);e.textContent=state.pump?"Watering simulated":"Standby";e.className="status "+(state.pump?"warn":"neutral")});
+  document.getElementById("dashPumpNote").textContent=state.pump?"Simulated pump is adding moisture":"No watering currently simulated";
+  const recommendation=document.getElementById("dashboardRecommendation");
+  recommendation.className="notice "+(v<=state.dry?"warn":"");
+  recommendation.textContent=state.pump?"Simulation active: the pump is on.":v<=state.dry?"Dry threshold reached; the simulated pump is off.":v>=state.target?"Target moisture reached; the simulated pump is off.":"Moisture is between your configured thresholds.";
+  document.getElementById("controlPumpText").textContent=state.pump?"The simulated pump is ON. Moisture may rise automatically.":"The simulated pump is OFF.";
+  document.getElementById("dashPlantCount").textContent=state.plants.length;
+  document.getElementById("reportPlants").textContent=state.plants.length;
+  const starts=state.events.filter(e=>e.type==="start").length;
+  document.getElementById("dashEvents").textContent=starts;
+  document.getElementById("historyStarts").textContent=starts;
+  document.getElementById("historyTotal").textContent=state.events.length;
+  document.getElementById("reportStarts").textContent=starts;
+  document.getElementById("dashAuto").textContent=state.automatic?"ON":"OFF";
+  document.getElementById("reportAuto").textContent=state.automatic?"ON":"OFF";
+  document.getElementById("dashDry").textContent=state.dry+"%";
+  document.getElementById("dashTarget").textContent=state.target+"%";
+  document.getElementById("moistureSlider").value=v;
+  document.getElementById("moistureValue").value=v+"%";
+  document.getElementById("autoToggle").checked=state.automatic;
+  document.getElementById("dryThreshold").value=state.dry;
+  document.getElementById("targetMoisture").value=state.target;
+  document.getElementById("autoIncrease").checked=state.autoIncrease;
+  document.getElementById("manualStart").disabled=state.pump;
+  document.getElementById("manualStop").disabled=!state.pump;
+  document.getElementById("recentActivity").innerHTML=state.events.length?
+    state.events.slice(0,4).map(e=>`<div style="padding:9px 0;border-bottom:1px solid #edf1ed"><strong>${esc(e.details)}</strong><br><span class="small muted">${esc(new Date(e.time).toLocaleString())} · ${e.moisture}% moisture</span></div>`).join(""):
+    "No events yet. Use “Test dry soil” to try the simulation.";
+  renderPlants();renderHistory();renderReports();saveState();
+}
+function changeMoisture(amount){
+  state.moisture=Math.max(0,Math.min(100,state.moisture+amount));
+  evaluateAutomatic();recordMoisture();render();
+}
+function setMoistureFromSlider(value){
+  state.moisture=Math.max(0,Math.min(100,Number(value)||0));
+  evaluateAutomatic();recordMoisture();render();
+}
+function randomMoisture(){state.moisture=Math.floor(Math.random()*101);evaluateAutomatic();recordMoisture();render();showToast("Random simulated moisture generated.")}
+function simulateDry(){state.moisture=Math.max(0,state.dry-5);evaluateAutomatic();recordMoisture();render();navigate("dashboard");showToast("Dry soil simulation complete.")}
+function resetMoisture(){state.moisture=55;evaluateAutomatic();recordMoisture();render();showToast("Simulated moisture reset to 55%.")}
+function manualPump(on){
+  if(state.automatic){state.automatic=false;state.events.unshift({id:Date.now()+Math.random(),time:new Date().toISOString(),type:"settings",moisture:state.moisture,mode:"Manual",details:"Automatic mode turned off for manual pump test"});}
+  setPump(on,on?"Manual pump simulation started":"Manual pump simulation stopped");
+  render();showToast(on?"Pump simulation started":"Pump simulation stopped");
+}
+function setAutomatic(value){
+  state.automatic=value;
+  if(value)evaluateAutomatic();else setPump(false,"Pump simulation stopped because automatic mode was turned off");
+  addEvent("settings","Automatic mode "+(value?"enabled":"disabled"));render();
+}
+function saveIrrigationSettings(){
+  const dry=Number(document.getElementById("dryThreshold").value),target=Number(document.getElementById("targetMoisture").value);
+  if(!Number.isFinite(dry)||!Number.isFinite(target)||dry<0||dry>95||target<5||target>100||target<=dry){
+    showToast("Invalid settings: target must be higher than dry threshold.");return;
+  }
+  state.dry=dry;state.target=target;
+  addEvent("settings",`Irrigation thresholds updated: dry ${dry}%, target ${target}%`);
+  evaluateAutomatic();render();showToast("Irrigation settings saved.");
+}
+function plantVisualHtml(visual){
+  return visual.svg ? visual.svg : esc(visual.emoji || "🌱");
+}
+function getPlantVisual(name){
+  const n=String(name||"").toLowerCase();
+  const pechaySvg='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#f2f6ea" d="M26 24c3 10 3 20 0 30h12c-3-10-3-20 0-30z"/><path fill="#7fc35f" d="M32 8c-10 4-18 13-18 24 0 9 5 14 12 14 3-6 4-12 4-18 0-7 1-13 2-20zm0 0c10 4 18 13 18 24 0 9-5 14-12 14-3-6-4-12-4-18 0-7-1-13-2-20z"/><path fill="#5ea648" d="M32 16c-6 5-10 11-10 18 0 5 2 8 6 10 2-5 3-10 3-15 0-5 0-9 1-13zm0 0c6 5 10 11 10 18 0 5-2 8-6 10-2-5-3-10-3-15 0-5 0-9-1-13z"/></svg>';
+  const tomatoSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="35" r="20" fill="#e74b3c"/><circle cx="25" cy="30" r="5" fill="#f06a5d" opacity=".55"/><path fill="#4f9b45" d="M32 12c2 4 4 5 8 5-3 3-5 5-5 9l-3-3-3 3c0-4-2-6-5-9 4 0 6-1 8-5z"/><path fill="#63b357" d="M24 18c3 1 6 1 8 0-1 2-2 4-2 6h-4c0-2-1-4-2-6z"/></svg>';
+  const eggplantSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#6b4aa1" d="M25 24c2-6 8-9 14-6 8 4 10 15 5 25-4 9-12 14-20 11-7-3-9-12-6-20 2-4 4-7 7-10z"/><path fill="#7d5cb8" d="M27 28c3-3 7-4 10-2 5 3 6 10 2 17-3 6-9 9-14 7-4-2-5-8-3-14 1-3 3-6 5-8z"/><path fill="#5ea648" d="M30 12c4 0 7 2 9 5-4 2-6 4-7 8h-4c-1-4-3-6-7-8 2-3 5-5 9-5z"/><path fill="#4f8f3f" d="M30 14v9" stroke="#4f8f3f" stroke-width="3" stroke-linecap="round"/></svg>';
+  const okraSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#63a84d" d="M32 7c-6 9-9 19-9 30 0 11 3 17 9 20 6-3 9-9 9-20 0-11-3-21-9-30z"/><path fill="#4d8c3d" d="M32 11c-3 8-5 16-5 26 0 8 2 13 5 16 3-3 5-8 5-16 0-10-2-18-5-26z"/><path fill="#84c35d" d="M24 13l4 5 4-7 4 7 4-5c-1 5-2 9-3 13-3-2-7-2-10 0-1-4-2-8-3-13z"/><path fill="#6fb957" d="M32 18c2 0 4 .5 5 1-1 4-2 8-2 12h-6c0-4-1-8-2-12 1-.5 3-1 5-1z"/></svg>';
+  const chiliSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#e04535" d="M40 14c5 4 8 11 7 19-1 10-8 18-17 20-6 1-11-2-12-7-1-4 2-8 7-10 6-2 10-6 11-12 1-4 2-7 4-10z"/><path fill="#cc3428" d="M34 22c3 2 5 6 4 11-1 7-6 13-12 15-3 1-6 0-7-2 1-2 3-4 6-5 5-2 8-6 9-11 0-3 0-6 0-8z"/><path fill="#4f9b45" d="M38 8c3 2 5 5 5 8-4 0-7-1-9-4 1-2 2-3 4-4z"/><path fill="#63b357" d="M35 13c2 1 4 1 6 0" stroke="#63b357" stroke-width="3" stroke-linecap="round"/></svg>';
+  const beansSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="none" stroke="#5f9f45" stroke-width="5" stroke-linecap="round" d="M18 10c10 8 12 18 8 44"/><path fill="none" stroke="#6fb957" stroke-width="5" stroke-linecap="round" d="M32 8c8 10 8 22 0 48"/><path fill="none" stroke="#4f8c3d" stroke-width="5" stroke-linecap="round" d="M46 11c-9 9-10 20-5 43"/><path fill="#86c765" d="M18 22c4 0 7 3 7 7s-3 7-7 7-7-3-7-7 3-7 7-7zm14 6c4 0 7 3 7 7s-3 7-7 7-7-3-7-7 3-7 7-7zm14-2c4 0 7 3 7 7s-3 7-7 7-7-3-7-7 3-7 7-7z"/></svg>';
+  const squashSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="36" rx="22" ry="18" fill="#ef9a2b"/><path fill="#d8841f" d="M32 18c3 0 6 8 6 18s-3 18-6 18-6-8-6-18 3-18 6-18z" opacity=".35"/><path fill="#5ea648" d="M32 10c3 2 5 5 5 8h-10c0-3 2-6 5-8z"/><rect x="29" y="14" width="6" height="8" rx="3" fill="#7b8a4a"/></svg>';
+  const ampalayaSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#5fae52" d="M32 8c-7 8-10 18-10 28 0 11 4 18 10 20 6-2 10-9 10-20 0-10-3-20-10-28z"/><path fill="#4d9342" d="M24 16c3 3 5 6 6 10M40 16c-3 3-5 6-6 10M22 28c4 2 7 4 9 7M42 28c-4 2-7 4-9 7M23 40c4 1 7 3 9 6M41 40c-4 1-7 3-9 6" stroke="#4d9342" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="18" r="3" fill="#7bc35f"/><circle cx="28" cy="30" r="3" fill="#7bc35f"/><circle cx="36" cy="32" r="3" fill="#7bc35f"/><circle cx="30" cy="42" r="3" fill="#7bc35f"/></svg>';
+  const cucumberSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="10" width="20" height="44" rx="10" fill="#67b65a"/><rect x="26" y="12" width="8" height="40" rx="4" fill="#84ca73" opacity=".45"/><circle cx="28" cy="20" r="1.8" fill="#4d9342"/><circle cx="36" cy="26" r="1.8" fill="#4d9342"/><circle cx="29" cy="33" r="1.8" fill="#4d9342"/><circle cx="35" cy="40" r="1.8" fill="#4d9342"/><circle cx="30" cy="46" r="1.8" fill="#4d9342"/><path fill="#5ea648" d="M32 6c3 1 5 3 6 6h-12c1-3 3-5 6-6z"/></svg>';
+  const kangkongSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="none" stroke="#5aa24a" stroke-width="5" stroke-linecap="round" d="M22 54c2-14 4-24 8-34M42 54c-2-14-4-24-8-34M32 54V18"/><path fill="#6fbe5a" d="M32 10c-8 4-12 10-12 16 6 0 10-3 12-8 2 5 6 8 12 8 0-6-4-12-12-16z"/><path fill="#7fcb67" d="M22 28c-7 2-12 7-12 13 6 1 11-1 14-6 0 6 3 10 8 13 0-7-3-13-10-20zm20 0c7 2 12 7 12 13-6 1-11-1-14-6 0 6-3 10-8 13 0-7 3-13 10-20z"/></svg>';
+  const lettuceSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#7fc764" d="M32 12c10 0 20 8 20 20 0 10-8 18-20 18S12 42 12 32c0-12 10-20 20-20z"/><path fill="#6ab453" d="M18 34c0-8 6-14 14-14 4 0 7 1 10 4-2 1-4 4-4 8 0 6 4 10 10 10-3 5-9 8-16 8-8 0-14-6-14-16z"/><path fill="#95d979" d="M32 18c5 0 9 4 9 9 0 2-1 4-2 6-2-2-4-3-7-3-5 0-8 4-8 8 0 2 0 4 1 5-5-2-8-7-8-12 0-7 6-13 15-13z"/></svg>';
+  const cabbageSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="20" fill="#8fd173"/><path fill="#75bc5c" d="M32 14c5 0 10 4 13 10-4 1-7 4-7 8 0 5 3 9 8 10-4 5-9 8-14 8-9 0-16-7-16-16 0-11 7-20 16-20z"/><path fill="#a4de86" d="M24 22c3-3 8-4 12-2-2 2-3 5-3 8 0 4 2 7 5 9-4 2-9 1-12-2-3-4-4-9-2-13z"/></svg>';
+  const carrotSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#f28c28" d="M32 18c-7 8-12 18-12 28 0 6 5 10 12 10s12-4 12-10c0-10-5-20-12-28z"/><path fill="#e27817" d="M32 22c-4 7-7 15-7 23 0 4 3 7 7 7s7-3 7-7c0-8-3-16-7-23z" opacity=".35"/><path fill="#55a84a" d="M32 6c2 4 5 6 9 7-3 3-6 4-9 4s-6-1-9-4c4-1 7-3 9-7z"/><path fill="#6fbe5a" d="M24 14c3 2 5 4 6 7M40 14c-3 2-5 4-6 7M32 13v9" stroke="#5aa24a" stroke-width="3" stroke-linecap="round"/></svg>';
+  const onionSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#d9b3d6" d="M32 16c-10 4-16 12-16 22 0 10 7 16 16 16s16-6 16-16c0-10-6-18-16-22z"/><path fill="#c998c5" d="M32 20c-6 4-10 10-10 17 0 8 4 13 10 13s10-5 10-13c0-7-4-13-10-17z" opacity=".45"/><path fill="#ead0e8" d="M32 16v38M24 22c4 6 6 12 6 20M40 22c-4 6-6 12-6 20" stroke="#ead0e8" stroke-width="3" stroke-linecap="round"/><path fill="#6fbe5a" d="M32 6c2 3 3 6 3 10h-6c0-4 1-7 3-10z"/></svg>';
+  const garlicSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#f3efe2" d="M32 14c-10 3-16 11-16 22 0 11 7 18 16 18s16-7 16-18c0-11-6-19-16-22z"/><path fill="#e5dcc4" d="M32 16v38M24 20c-4 5-6 10-6 16 0 8 3 13 8 15M40 20c4 5 6 10 6 16 0 8-3 13-8 15" stroke="#e5dcc4" stroke-width="3"/><path fill="#ddd2b4" d="M32 18c-4 3-7 8-7 15 0 8 3 13 7 15 4-2 7-7 7-15 0-7-3-12-7-15z"/><path fill="#7b8a4a" d="M32 7c2 3 3 5 3 8h-6c0-3 1-5 3-8z"/></svg>';
+  const potatoSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="34" rx="22" ry="16" fill="#c79a63"/><ellipse cx="32" cy="34" rx="18" ry="13" fill="#d8ad76" opacity=".45"/><circle cx="22" cy="31" r="2" fill="#a87945"/><circle cx="30" cy="27" r="1.8" fill="#a87945"/><circle cx="39" cy="31" r="2" fill="#a87945"/><circle cx="35" cy="39" r="1.8" fill="#a87945"/><circle cx="26" cy="39" r="1.6" fill="#a87945"/></svg>';
+  const cornSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#6db85b" d="M20 10c2 10 0 20-4 30 6 2 10 6 12 14 0-14 2-28 8-40-6-1-11-3-16-4zm24 2c-6 12-8 26-8 40 2-8 6-12 12-14-4-8-6-17-4-26z"/><rect x="24" y="16" width="16" height="34" rx="8" fill="#f2c230"/><path fill="#e0aa17" d="M24 24h16M24 30h16M24 36h16M24 42h16M32 16v34" stroke="#e0aa17" stroke-width="2"/></svg>';
+  const gingerSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#d9a441" d="M18 34c2-8 8-12 14-10 3-6 9-8 14-4 6 5 6 13 1 18 4 5 3 11-2 14-4 3-9 2-13-2-4 3-9 2-12-2-3-4-4-9-2-14z"/><path fill="#c8892f" d="M24 36c1-4 4-6 8-5 2-4 6-5 9-2 3 3 3 7 0 10 2 3 1 6-1 8-3 2-6 1-8-1-2 2-5 1-7-1-2-3-2-6-1-9z"/><path fill="#efbf5a" d="M28 25c3 1 5 4 5 7-3 0-6-2-7-5 0-1 1-2 2-2zm14 6c1 3 0 6-3 8 0-3 0-6 2-8h1z"/></svg>';
+  const radishSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#6fbe5a" d="M32 8c-5 3-8 7-9 12 4 0 7-1 9-4 2 3 5 4 9 4-1-5-4-9-9-12z"/><path fill="#55a84a" d="M24 18c3 3 5 6 6 10M40 18c-3 3-5 6-6 10M32 16v13" stroke="#55a84a" stroke-width="3" stroke-linecap="round"/><path fill="#e8eef3" d="M32 24c-8 2-13 9-13 17 0 8 5 13 13 15 8-2 13-7 13-15 0-8-5-15-13-17z"/><path fill="#e2556b" d="M20 44c2 8 6 12 12 12s10-4 12-12c-4 3-8 4-12 4s-8-1-12-4z"/></svg>';
+  const genericSvg='<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#5ea648" d="M32 10c4 8 10 12 18 14-6 4-10 9-12 16-2-7-6-12-12-16 8-2 14-6 18-14z"/><path fill="#7bc35f" d="M32 22c3 6 7 9 12 10-4 3-7 7-8 12-1-5-4-9-8-12 5-1 9-4 12-10z"/><rect x="29" y="34" width="6" height="18" rx="3" fill="#7b8a4a"/></svg>';
+  const rules=[
+    [/pechay|bok ?choy|pak ?choi|petsay/, {svg:pechaySvg, label:"Pechay"}],
+    [/tomato|kamatis/, {svg:tomatoSvg, label:"Tomato"}],
+    [/eggplant|talong/, {svg:eggplantSvg, label:"Eggplant"}],
+    [/okra|lady'?s? finger/, {svg:okraSvg, label:"Okra"}],
+    [/chili|chilli|sili|pepper|bell pepper|paprika/, {svg:chiliSvg, label:"Chili"}],
+    [/string bean|sitaw|bean|monggo|mung|patani|pea/, {svg:beansSvg, label:"String Beans"}],
+    [/squash|kalabasa|pumpkin/, {svg:squashSvg, label:"Squash"}],
+    [/ampalaya|bitter gourd/, {svg:ampalayaSvg, label:"Ampalaya"}],
+    [/cucumber|pipino/, {svg:cucumberSvg, label:"Cucumber"}],
+    [/kangkong|water spinach/, {svg:kangkongSvg, label:"Kangkong"}],
+    [/lettuce/, {svg:lettuceSvg, label:"Lettuce"}],
+    [/cabbage|repolyo/, {svg:cabbageSvg, label:"Cabbage"}],
+    [/carrot/, {svg:carrotSvg, label:"Carrot"}],
+    [/onion|sibuyas|shallot/, {svg:onionSvg, label:"Onion"}],
+    [/garlic|bawang/, {svg:garlicSvg, label:"Garlic"}],
+    [/potato|patatas|camote|sweet potato/, {svg:potatoSvg, label:"Potato"}],
+    [/corn|mais/, {svg:cornSvg, label:"Corn"}],
+    [/ginger|luya|turmeric|luyang dilaw/, {svg:gingerSvg, label:"Ginger"}],
+    [/radish|labanos|turnip|singkamas/, {svg:radishSvg, label:"Radish"}],
+    [/upo|bottle gourd|patola|luffa|gourd/, {svg:cucumberSvg, label:"Gourd"}],
+    [/mustard|mustasa|spinach|malunggay|moringa|alugbati/, {svg:lettuceSvg, label:"Leafy vegetable"}],
+    [/mongo|mung bean sprout|toge/, {svg:beansSvg, label:"Sprouts"}],
+    [/herb|basil|mint|parsley|cilantro|wansoy/, {svg:genericSvg, label:"Herb"}]
+  ];
+  for(const [pattern,visual] of rules){if(pattern.test(n))return visual;}
+  return {svg:genericSvg, label:n.trim()?n.trim():"Vegetable picture"};
+}
+function plantPicture(name){return esc(getPlantVisual(name).label||"Vegetable")}
+function updatePlantPreview(){
+  const name=document.getElementById("plantName")?.value||"";
+  const visual=getPlantVisual(name);
+  const badge=document.getElementById("plantPreviewBadge");
+  const title=document.getElementById("plantPreviewName");
+  const text=document.getElementById("plantPreviewText");
+  if(badge)badge.innerHTML=plantVisualHtml(visual);
+  if(title)title.textContent=name.trim()?name.trim():"Vegetable picture";
+  if(text)text.textContent=name.trim()?`Picture: ${visual.label}.`:"Choose or type a vegetable name to show its picture.";
+}
+function applyPlantPreset(value){
+  if(!value)return;
+  if(value==="__other"){
+    updatePlantPreview();
+    document.getElementById("plantName").focus();
+    return;
+  }
+  const nameInput=document.getElementById("plantName");
+  nameInput.value=value;
+  updatePlantPreview();
+}
+function syncPlantPreset(){
+  const preset=document.getElementById("plantPreset");
+  const name=(document.getElementById("plantName")?.value||"").trim();
+  if(!preset)return;
+  const match=[...preset.options].find(o=>o.value!=="__other"&&o.value.toLowerCase()===name.toLowerCase());
+  preset.value=match?match.value:"__other";
+}
+function openPlantForm(id=null){
+  document.getElementById("plantFormCard").classList.remove("hidden");
+  document.getElementById("plantFormTitle").textContent=id?"Edit vegetable":"Add a vegetable";
+  document.getElementById("plantId").value=id??"";
+  const p=id?state.plants.find(item=>item.id===Number(id)):null;
+  document.getElementById("plantName").value=p?.name||"";
+  document.getElementById("plantBed").value=p?.bed||"";
+  document.getElementById("plantDate").value=p?.date||"";
+  document.getElementById("plantNotes").value=p?.notes||"";
+  syncPlantPreset();
+  updatePlantPreview();
+  document.getElementById("plantName").focus();
+}
+function closePlantForm(){
+  document.getElementById("plantFormCard").classList.add("hidden");
+  document.getElementById("plantForm").reset();
+  const preset=document.getElementById("plantPreset"); if(preset)preset.value="";
+  updatePlantPreview();
+}
+document.getElementById("plantForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const id=document.getElementById("plantId").value;
+  const plant={name:document.getElementById("plantName").value.trim(),bed:document.getElementById("plantBed").value.trim(),date:document.getElementById("plantDate").value,notes:document.getElementById("plantNotes").value.trim()};
+  if(!plant.name||!plant.bed)return;
+  if(id){
+    const index=state.plants.findIndex(p=>p.id===Number(id));
+    if(index>=0)state.plants[index]={...state.plants[index],...plant};
+    addEvent("plant","Vegetable record updated: "+plant.name);
+  }else{
+    plant.id=state.nextId++;state.plants.push(plant);addEvent("plant","Vegetable added: "+plant.name);
+  }
+  closePlantForm();render();showToast("Vegetable record saved.");
+});
+function removePlant(id){
+  const p=state.plants.find(p=>p.id===id);if(!p)return;
+  if(!confirm(`Remove ${p.name} from the vegetable list?`))return;
+  state.plants=state.plants.filter(p=>p.id!==id);addEvent("plant","Vegetable removed: "+p.name);render();showToast("Vegetable removed.");
+}
+function renderPlants(){
+  const q=(document.getElementById("plantSearch")?.value||"").toLowerCase();
+  const plants=state.plants.filter(p=>(p.name+" "+p.bed+" "+p.notes).toLowerCase().includes(q));
+  document.getElementById("plantCards").innerHTML=plants.length?plants.map(p=>{const visual=getPlantVisual(p.name);return `<div class="card plant-card"><div class="plant-badge" aria-hidden="true">${plantVisualHtml(visual)}</div><h4>${esc(p.name)}</h4><p class="muted">${esc(p.bed)}</p><p class="small">${p.date?"Planted: "+esc(p.date):"Planting date not set"}</p><p class="muted">${esc(p.notes||"No notes added")}</p><div class="controls"><button class="btn-outline" onclick="openPlantForm(${p.id})">Edit</button><button class="btn-danger" onclick="removePlant(${p.id})">Remove</button></div></div>`}).join(""):'<div class="card empty">No vegetables found. Add a vegetable to get started.</div>';
+  document.getElementById("plantRows").innerHTML=plants.map(p=>{const visual=getPlantVisual(p.name);return `<tr><td><div class="plant-row-name"><span class="plant-row-icon" aria-hidden="true">${plantVisualHtml(visual)}</span><strong>${esc(p.name)}</strong></div></td><td>${esc(p.bed)}</td><td>${p.date?esc(p.date):"—"}</td><td>${esc(p.notes||"—")}</td><td><div class="table-actions"><button class="btn-outline" onclick="openPlantForm(${p.id})">Edit</button><button class="btn-danger" onclick="removePlant(${p.id})">Remove</button></div></td></tr>`}).join("");
+}
+function renderHistory(){
+  const filter=document.getElementById("historyFilter")?.value||"all";
+  const filtered=state.events.filter(e=>filter==="all"||e.type===filter);
+  document.getElementById("historyRows").innerHTML=filtered.map(e=>`<tr><td>${esc(new Date(e.time).toLocaleString())}</td><td><span class="status ${e.type==="start"?"warn":e.type==="stop"?"":"neutral"}">${esc(e.type==="start"?"Pump started":e.type==="stop"?"Pump stopped":e.type==="settings"?"Settings":"Plant record")}</span></td><td>${e.moisture}%</td><td>${esc(e.mode)}</td><td>${esc(e.details)}</td></tr>`).join("");
+  document.getElementById("historyEmpty").classList.toggle("hidden",filtered.length>0);
+}
+function renderReports(){
+  const chart=document.getElementById("moistureChart");
+  if(!chart)return;
+  const stops=state.events.filter(event=>event.type==="stop").length;
+  document.getElementById("reportStops").textContent=stops;
+  document.getElementById("reportLocation").textContent=state.projectLocation;
+  const latest=state.events[0];
+  document.getElementById("reportLastEvent").textContent=latest?`${latest.details} · ${new Date(latest.time).toLocaleString()}`:"No activity recorded";
+  chart.innerHTML=moistureSamples.map((v,i)=>`<div class="chart-col" title="Sample ${i+1}: ${v}%"><div class="chart-bar" style="height:${Math.max(3,v)}%"></div><span class="chart-value">${v}%</span><small>${i+1}</small></div>`).join("");
+}
+function clearHistory(){
+  if(!confirm("Clear all irrigation history records?"))return;
+  state.events=[];render();showToast("History cleared.");
+}
+function csvCell(value){return '"'+String(value??"").replace(/"/g,'""')+'"'}
+function exportCSV(){
+  const rows=[["Date and time","Event","Moisture (%)","Mode","Details"],...state.events.map(e=>[new Date(e.time).toLocaleString(),e.type,e.moisture,e.mode,e.details])];
+  const csv=rows.map(r=>r.map(csvCell).join(",")).join("\r\n");
+  downloadBlob("\uFEFF"+csv,"irrigation-history.csv","text/csv;charset=utf-8;");
+  showToast("CSV report downloaded.");
+}
+function downloadBackup(){
+  downloadBlob(JSON.stringify(state,null,2),"irrigation-system-backup.json","application/json");
+  showToast("Backup downloaded.");
+}
+function downloadBlob(content,name,type){
+  const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+document.getElementById("projectForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  state.projectName=document.getElementById("projectName").value.trim()||defaultState.projectName;
+  state.projectLocation=document.getElementById("projectLocation").value.trim()||defaultState.projectLocation;
+  document.querySelector(".brand h1").textContent=state.projectName;
+  document.querySelector(".sidebar-note").innerHTML="<strong>Project location</strong><br>"+esc(state.projectLocation)+"<br><br><span>Prototype mode: readings and pump actions are simulated.</span>";
+  addEvent("settings","Project information updated");render();showToast("Project information saved.");
+});
+document.getElementById("autoIncrease").addEventListener("change",e=>{
+  state.autoIncrease=e.target.checked;saveState();showToast("Demo behavior preference updated.");
+});
+document.getElementById("dryAlarmEnabled").addEventListener("change",e=>{
+  state.dryAlarmEnabled=e.target.checked;
+  saveState();
+  if(state.dryAlarmEnabled&&state.moisture<=state.dry){
+    startDryAlarm();
+  }else{
+    stopDryAlarm();
+  }
+  showToast(state.dryAlarmEnabled?"Dry-soil alarm enabled.":"Dry-soil alarm disabled.");
+});
+function resetAll(){
+  if(!confirm("Reset all plants, settings, and history for this garden to the original defaults?"))return;
+  stopDryAlarm();
+  if(isDemoWorkspace)localStorage.removeItem(DEMO_STORAGE_KEY);
+  state=clone(defaultState);moistureSamples=[state.moisture];
+  dryAlarmWasActive=false;
+  document.getElementById("projectName").value=state.projectName;document.getElementById("projectLocation").value=state.projectLocation;
+  document.getElementById("autoIncrease").checked=state.autoIncrease;
+  document.getElementById("dryAlarmEnabled").checked=state.dryAlarmEnabled;
+  closePlantForm();
+  document.querySelector(".brand h1").textContent=state.projectName;
+  document.querySelector(".sidebar-note").innerHTML="<strong>Project location</strong><br>"+esc(state.projectLocation)+"<br><br><span>Prototype mode: readings and pump actions are simulated.</span>";
+  render();navigate("dashboard");showToast("Garden data has been reset.");
+}
+function tick(){
+  if(state.pump&&state.autoIncrease){
+    const before=state.moisture;
+    state.moisture=Math.min(100,state.moisture+2);
+    if(state.moisture!==before){evaluateAutomatic();recordMoisture();render()}
+  }
+}
+let clockTimer=null;
+function updateClock(){
+  const clock=document.getElementById("liveClock");
+  if(clock){
+    clock.textContent=new Date().toLocaleTimeString([],{
+      hour:"2-digit",
+      minute:"2-digit",
+      second:"2-digit"
+    });
+  }
+}
+function init(){
+  document.getElementById("todayText").textContent=state.projectLocation+" · "+new Date().toLocaleDateString();
+  if(!document.getElementById("liveClock")){
+    const clock=document.createElement("div");
+    clock.id="liveClock";
+    clock.className="live-clock";
+    document.getElementById("todayText").insertAdjacentElement("afterend",clock);
+  }
+  updateClock();
+  clearInterval(clockTimer);
+  clockTimer=setInterval(updateClock,1000);
+  document.getElementById("projectName").value=state.projectName;
+  document.getElementById("projectLocation").value=state.projectLocation;
+  document.getElementById("autoIncrease").checked=state.autoIncrease;
+  document.getElementById("dryAlarmEnabled").checked=state.dryAlarmEnabled;
+  document.querySelector(".brand h1").textContent=state.projectName;
+  document.querySelector(".sidebar-note").innerHTML="<strong>Project location</strong><br>"+esc(state.projectLocation)+"<br><br><span>Prototype mode: readings and pump actions are simulated.</span>";
+  render();
+  evaluateAutomatic();render();
+  clearInterval(irrigationTimer);
+  irrigationTimer=setInterval(tick,2000);
+}
+restoreSession();
+</script>
+</body>
+</html>
