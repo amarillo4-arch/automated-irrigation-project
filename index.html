@@ -1288,11 +1288,11 @@ tbody tr:hover{background:#f8fbf8}
     <div class="auth-brand"><span class="auth-brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20v-8m0 4c-4 0-7-2.5-7-7 4.5 0 7 2.5 7 7Zm0-3c0-4 2.5-7 7-7 0 4.5-2.5 7-7 7Z"/></svg></span><div><h1>GreenFlow Irrigation</h1><p>The Developer</p></div></div>
     <div class="auth-layout">
     <div class="auth-main">
-    <form id="loginForm">
+    <form id="loginForm" autocomplete="off">
       <h2>Sign in</h2>
       <p>Sign in to access your garden data from any device.</p>
-      <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required maxlength="160" placeholder="you@example.com"></div>
-      <div class="field"><label for="loginPassword">Password</label><div class="password-row"><input id="loginPassword" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="Enter your password"><button class="password-toggle" type="button" aria-label="Show password" aria-controls="loginPassword" aria-pressed="false" onclick="togglePassword('loginPassword',this)"><svg class="icon eye-open" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><svg class="icon eye-closed hidden" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c5.5 0 9.5 7 9.5 7a15 15 0 0 1-3.1 3.8"/><path d="M6.6 6.6C4.1 8.3 2.5 12 2.5 12s4 7 9.5 7a10 10 0 0 0 3.2-.5"/></svg></button></div></div>
+      <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="off" required maxlength="160" placeholder="you@example.com"></div>
+      <div class="field"><label for="loginPassword">Password</label><div class="password-row"><input id="loginPassword" type="password" autocomplete="off" required minlength="8" maxlength="128" placeholder="Enter your password"><button class="password-toggle" type="button" aria-label="Show password" aria-controls="loginPassword" aria-pressed="false" onclick="togglePassword('loginPassword',this)"><svg class="icon eye-open" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg><svg class="icon eye-closed hidden" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c5.5 0 9.5 7 9.5 7a15 15 0 0 1-3.1 3.8"/><path d="M6.6 6.6C4.1 8.3 2.5 12 2.5 12s4 7 9.5 7a10 10 0 0 0 3.2-.5"/></svg></button></div></div>
       <div class="controls"><button type="submit">Sign in</button></div>
       <p class="auth-error" id="loginError" role="alert"></p>
       <div class="demo-divider"><span>or explore without an account</span></div>
