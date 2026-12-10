@@ -1404,6 +1404,7 @@ tbody tr:hover{background:#f8fbf8}
         <button data-page="irrigation"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3s7 7.3 7 12a7 7 0 0 1-14 0c0-4.7 7-12 7-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg><span>Irrigation Control</span></button>
         <button data-page="history"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Watering History</span></button>
         <button data-page="reports"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19.5h16"/><rect x="6" y="11" width="3" height="6" rx=".5"/><rect x="11" y="7" width="3" height="10" rx=".5"/><rect x="16" y="4" width="3" height="13" rx=".5"/></svg><span>Reports</span></button>
+        <button id="manageUsersNav" class="hidden" data-page="users"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.5a3.5 3.5 0 0 1 0 6.8M18 14a5.5 5.5 0 0 1 3.5 5"/></svg><span>Manage users</span></button>
       </nav>
     </header>
 
@@ -1460,6 +1461,26 @@ tbody tr:hover{background:#f8fbf8}
         </div>
       </section>
 
+      <section class="page" id="page-users">
+        <div class="page-head"><div><h3>Manage demo users</h3><p>Add, edit, or remove accounts used by this browser's classroom demo.</p></div><button type="button" onclick="openDemoUserForm()"><span>Add demo user</span></button></div>
+        <div class="notice warn">Local demo only: changes affect future demo sign-ins in this browser. They do not end existing sessions, sync to other devices, or create/remove Supabase accounts. These role labels are not real access controls.</div>
+        <div class="card hidden" id="demoUserFormCard">
+          <h4 id="demoUserFormTitle">Add demo user</h4>
+          <form id="demoUserForm">
+            <input id="demoUserOriginalEmail" type="hidden">
+            <div class="form-grid">
+              <div class="field"><label for="demoUserName">Display name</label><input id="demoUserName" required maxlength="80" autocomplete="off"></div>
+              <div class="field"><label for="demoUserEmail">Email</label><input id="demoUserEmail" type="email" required maxlength="160" autocomplete="off"></div>
+              <div class="field"><label for="demoUserPassword">Demo password</label><input id="demoUserPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password"><span class="muted small" id="demoUserPasswordHint">Required for a new demo account; leave blank when editing to keep the current password.</span></div>
+              <div class="field"><label for="demoUserRole">Demo role</label><select id="demoUserRole"><option value="User">User</option><option value="Administrator">Administrator</option></select></div>
+            </div>
+            <p class="auth-error" id="demoUserError" role="alert"></p>
+            <div class="controls"><button type="button" class="btn-light" onclick="closeDemoUserForm()">Cancel</button><button type="submit">Save demo user</button></div>
+          </form>
+        </div>
+        <div class="card" style="margin-top:16px"><h4>Classroom demo accounts</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Actions</th></tr></thead><tbody id="demoUserRows"></tbody></table></div><div class="empty hidden" id="demoUserEmpty">No demo accounts found.</div></div>
+      </section>
+
       <section class="page" id="page-settings">
         <div class="page-head"><div><h3>System settings</h3><p>Manage project information, demo behavior, and saved garden data.</p></div></div>
         <div class="grid-2">
@@ -1477,6 +1498,11 @@ tbody tr:hover{background:#f8fbf8}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const DEMO_STORAGE_KEY = "greenflow_demo_workspace_v1";
+const CLASSROOM_DEMO_USERS_KEY = "greenflow_classroom_demo_users_v1";
+const CLASSROOM_DEMO_ACCOUNTS = [
+  {email:"cris@gmail.com",password:"12345678",name:"Cris",role:"Administrator"},
+  {email:"ren@gmail.com",password:"123456789",name:"Ren",role:"User"}
+];
 const SUPABASE_URL = "https://theszywtulehmgqaoiao.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Gjj09iHF_odA7eoCLDvIFA_0sc4sUIM";
 let supabaseClient = null;
@@ -1511,7 +1537,9 @@ let moistureSamples = state.moistureSamples;
 let toastTimer;
 let irrigationTimer = null;
 let currentUser = null;
+let currentDemoAccount = null;
 let isDemoWorkspace = false;
+let editingDemoAccountEmail = null;
 let dryAlarmWasActive=false;
 let audioContext=null;
 let dryAlarmTimer=null;
@@ -1567,6 +1595,16 @@ function updatePasswordStrength(value){
   document.getElementById("passwordStrengthText").textContent=score===0?"Use 8 or more characters; a longer password is safer.":score<=1?"Weak — use a longer password.":score<=2?"Fair — add length and variety.":score<=4?"Good — consider making it longer.":"Strong password.";
 }
 function setAuthError(id,message){document.getElementById(id).textContent=message}
+function getAuthErrorMessage(error,action){
+  const message=error?.message||"";
+  if(action==="signup"&&/sending confirmation email|confirmation email/i.test(message)){
+    return "Supabase could not send the confirmation email, so account creation cannot finish. The project owner must fix the email/SMTP settings in Supabase. If you already tried signing up, ask the owner to check Authentication > Users before trying again.";
+  }
+  if(action==="login"&&/invalid login credentials/i.test(message)){
+    return "Email or password not recognized. If you just tried to create an account, sign-up email delivery is currently failing; ask the project owner to check Supabase email settings before retrying.";
+  }
+  return message||"Unable to "+(action==="signup"?"create an account":"sign in")+". Check your connection and try again.";
+}
 function normalizeState(saved){
   if(!saved||typeof saved!=="object"||Array.isArray(saved))throw new Error("Saved workspace data is invalid.");
   return {...clone(defaultState),...saved,
@@ -1575,6 +1613,27 @@ function normalizeState(saved){
     autoIncrease:typeof saved.autoIncrease==="boolean"?saved.autoIncrease:true,
     dryAlarmEnabled:typeof saved.dryAlarmEnabled==="boolean"?saved.dryAlarmEnabled:true,
     moistureSamples:Array.isArray(saved.moistureSamples)?saved.moistureSamples.filter(v=>Number.isFinite(v)&&v>=0&&v<=100).slice(-12):(Number.isFinite(saved.moisture)?[saved.moisture]:[55])};
+}
+function getClassroomDemoAccounts(){
+  const raw=localStorage.getItem(CLASSROOM_DEMO_USERS_KEY);
+  if(raw===null)return clone(CLASSROOM_DEMO_ACCOUNTS);
+  const accounts=JSON.parse(raw);
+  if(!Array.isArray(accounts)||accounts.some(account=>
+    !account||typeof account.name!=="string"||!account.name.trim()||
+    typeof account.email!=="string"||!account.email.trim()||
+    typeof account.password!=="string"||account.password.length<8||
+    !["Administrator","User"].includes(account.role)
+  ))throw new Error("Saved demo user data is invalid. Clear this browser's saved demo users and try again.");
+  return accounts;
+}
+function saveClassroomDemoAccounts(accounts){
+  localStorage.setItem(CLASSROOM_DEMO_USERS_KEY,JSON.stringify(accounts));
+}
+function isClassroomAdmin(){
+  return isDemoWorkspace&&currentDemoAccount?.role==="Administrator";
+}
+function updateDemoUserAccess(){
+  document.getElementById("manageUsersNav").classList.toggle("hidden",!isClassroomAdmin());
 }
 async function startSession(user){
   if(!supabaseClient)throw new Error("Cloud sign-in is not configured. Reload the page and try again.");
@@ -1591,7 +1650,10 @@ async function startSession(user){
   }
   const name=user.user_metadata?.full_name||user.email||"User";
   currentUser={id:user.id,name,email:user.email||""};
+  currentDemoAccount=null;
   isDemoWorkspace=false;
+  updateDemoUserAccess();
+  navigate("dashboard");
   state=accountState;
   moistureSamples=state.moistureSamples;
   document.querySelector(".account-label").textContent="Signed in";
@@ -1613,7 +1675,10 @@ function startDemoWorkspace(){
     return;
   }
   currentUser=null;
+  currentDemoAccount=null;
   isDemoWorkspace=true;
+  updateDemoUserAccess();
+  navigate("dashboard");
   state=demoState;
   moistureSamples=state.moistureSamples;
   document.querySelector(".account-label").textContent="Demo workspace";
@@ -1624,6 +1689,32 @@ function startDemoWorkspace(){
   document.getElementById("appShell").classList.add("is-authenticated");
   init();
   showToast("Demo workspace opened. Changes are saved separately on this device.");
+}
+function startClassroomDemo(account){
+  let demoState;
+  try{
+    const raw=localStorage.getItem(DEMO_STORAGE_KEY);
+    demoState=raw===null?clone(defaultState):normalizeState(JSON.parse(raw));
+  }catch(error){
+    setAuthError("loginError",error.message==="Saved workspace data is invalid."?error.message:"Unable to open the demo account. Check browser storage and try again.");
+    return false;
+  }
+  currentUser=null;
+  currentDemoAccount=account;
+  isDemoWorkspace=true;
+  updateDemoUserAccess();
+  navigate("dashboard");
+  state=demoState;
+  moistureSamples=state.moistureSamples;
+  document.querySelector(".account-label").textContent="Demo account";
+  document.getElementById("signedInName").textContent=account.name;
+  document.getElementById("signedInAvatar").textContent=account.name.charAt(0).toUpperCase();
+  document.getElementById("signedInStatusText").textContent=account.role+" · simulated";
+  document.getElementById("authGate").classList.add("hidden");
+  document.getElementById("appShell").classList.add("is-authenticated");
+  init();
+  showToast(account.role+" demo account opened. This is a local simulation.");
+  return true;
 }
 async function logout(){
   try{
@@ -1638,7 +1729,11 @@ async function logout(){
     return;
   }
   currentUser=null;
+  currentDemoAccount=null;
   isDemoWorkspace=false;
+  updateDemoUserAccess();
+  closeDemoUserForm();
+  navigate("dashboard");
   clearInterval(irrigationTimer);irrigationTimer=null;
   clearInterval(clockTimer);clockTimer=null;
   stopDryAlarm();
@@ -1673,6 +1768,11 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
   const email=document.getElementById("loginEmail").value.trim().toLowerCase();
   const password=document.getElementById("loginPassword").value;
   try{
+    const demoAccount=getClassroomDemoAccounts().find(account=>account.email===email&&account.password===password);
+    if(demoAccount){
+      startClassroomDemo(demoAccount);
+      return;
+    }
     if(!supabaseClient)throw new Error("Cloud sign-in is unavailable. Check your internet connection and reload.");
     const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
     if(error)throw error;
@@ -1680,7 +1780,7 @@ document.getElementById("loginForm").addEventListener("submit",async e=>{
     await startSession(data.user);
   }catch(error){
     console.error("Sign-in failed:",error);
-    setAuthError("loginError",error.message||"Unable to sign in. Check your connection and try again.");
+    setAuthError("loginError",getAuthErrorMessage(error,"login"));
   }finally{
     submitButton.disabled=false;
   }
@@ -1711,7 +1811,7 @@ document.getElementById("signupForm").addEventListener("submit",async e=>{
     if(await startSession(data.user))showToast("Account created and signed in.");
   }catch(error){
     console.error("Account creation failed:",error);
-    setAuthError("signupError",error.message||"Unable to create an account. Check your connection and try again.");
+    setAuthError("signupError",getAuthErrorMessage(error,"signup"));
   }finally{
     submitButton.disabled=false;
   }
@@ -1774,18 +1874,151 @@ function showToast(message){
   const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
 }
+function openDemoUserForm(email=""){
+  if(!isClassroomAdmin())return;
+  const form=document.getElementById("demoUserForm");
+  let account=null;
+  try{
+    account=email?getClassroomDemoAccounts().find(item=>item.email===email):null;
+  }catch(error){
+    document.getElementById("demoUserError").textContent=error.message;
+    return;
+  }
+  if(email&&!account){showToast("That demo account no longer exists.");renderClassroomUsers();return}
+  editingDemoAccountEmail=account?account.email:null;
+  form.reset();
+  document.getElementById("demoUserOriginalEmail").value=account?account.email:"";
+  document.getElementById("demoUserName").value=account?account.name:"";
+  document.getElementById("demoUserEmail").value=account?account.email:"";
+  document.getElementById("demoUserPassword").required=!account;
+  document.getElementById("demoUserPassword").placeholder=account?"Leave blank to keep current password":"At least 8 characters";
+  document.getElementById("demoUserRole").value=account?account.role:"User";
+  document.getElementById("demoUserFormTitle").textContent=account?"Edit demo user":"Add demo user";
+  document.getElementById("demoUserError").textContent="";
+  document.getElementById("demoUserFormCard").classList.remove("hidden");
+  document.getElementById("demoUserName").focus();
+}
+function closeDemoUserForm(){
+  document.getElementById("demoUserFormCard").classList.add("hidden");
+  document.getElementById("demoUserForm").reset();
+  document.getElementById("demoUserPassword").required=true;
+  document.getElementById("demoUserPassword").placeholder="";
+  document.getElementById("demoUserError").textContent="";
+  editingDemoAccountEmail=null;
+}
+function renderClassroomUsers(){
+  if(!isClassroomAdmin())return;
+  const rows=document.getElementById("demoUserRows");
+  const empty=document.getElementById("demoUserEmpty");
+  let accounts;
+  try{
+    accounts=getClassroomDemoAccounts();
+  }catch(error){
+    rows.innerHTML="";
+    empty.classList.add("hidden");
+    document.getElementById("demoUserError").textContent=error.message;
+    return;
+  }
+  document.getElementById("demoUserError").textContent="";
+  empty.classList.toggle("hidden",accounts.length>0);
+  const administratorCount=accounts.filter(account=>account.role==="Administrator").length;
+  rows.innerHTML=accounts.map(account=>{
+    const isCurrent=account.email===currentDemoAccount.email;
+    const cannotDelete=isCurrent||(account.role==="Administrator"&&administratorCount<=1);
+    return `<tr><td>${esc(account.name)}</td><td>${esc(account.email)}</td><td><span class="status${account.role==="User"?" neutral":""}">${esc(account.role)}</span></td><td><div class="table-actions"><button type="button" class="btn-light" data-demo-user-action="edit" data-email="${esc(account.email)}"${isCurrent?" disabled title=\"You cannot edit the active administrator account\"":""}>Edit</button><button type="button" class="btn-danger" data-demo-user-action="delete" data-email="${esc(account.email)}"${cannotDelete?" disabled title=\"The active or only administrator account cannot be removed\"":""}>Delete</button></div></td></tr>`;
+  }).join("");
+  rows.querySelectorAll('[data-demo-user-action="edit"]').forEach(button=>
+    button.addEventListener("click",()=>openDemoUserForm(button.dataset.email))
+  );
+  rows.querySelectorAll('[data-demo-user-action="delete"]').forEach(button=>
+    button.addEventListener("click",()=>deleteDemoUser(button.dataset.email))
+  );
+}
+function deleteDemoUser(email){
+  if(!isClassroomAdmin())return;
+  const error=document.getElementById("demoUserError");
+  error.textContent="";
+  try{
+    const accounts=getClassroomDemoAccounts();
+    const target=accounts.find(account=>account.email===email);
+    if(!target){renderClassroomUsers();return}
+    if(target.email===currentDemoAccount.email){
+      error.textContent="You cannot remove the currently signed-in administrator.";
+      return;
+    }
+    if(target.role==="Administrator"&&accounts.filter(account=>account.role==="Administrator").length<=1){
+      error.textContent="Keep at least one administrator account.";
+      return;
+    }
+    if(!confirm("Remove the local demo account for "+target.name+"?"))return;
+    saveClassroomDemoAccounts(accounts.filter(account=>account.email!==email));
+    closeDemoUserForm();
+    renderClassroomUsers();
+    showToast("Demo account removed from this browser.");
+  }catch(error){
+    document.getElementById("demoUserError").textContent="Unable to update saved demo accounts. Check this browser's storage and try again.";
+    console.error("Could not remove classroom demo account:",error);
+  }
+}
+document.getElementById("demoUserForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!isClassroomAdmin())return;
+  const error=document.getElementById("demoUserError");
+  error.textContent="";
+  const name=document.getElementById("demoUserName").value.trim();
+  const email=document.getElementById("demoUserEmail").value.trim().toLowerCase();
+  const password=document.getElementById("demoUserPassword").value;
+  const role=document.getElementById("demoUserRole").value;
+  const originalEmail=document.getElementById("demoUserOriginalEmail").value;
+  if(!name||!email){error.textContent="Enter a display name and valid email.";return}
+  if(!["Administrator","User"].includes(role)){error.textContent="Choose a valid demo role.";return}
+  if(password&&password.length<8){error.textContent="Use a demo password with at least 8 characters.";return}
+  try{
+    const accounts=getClassroomDemoAccounts();
+    if(originalEmail===currentDemoAccount.email){
+      error.textContent="You cannot edit the currently signed-in administrator.";
+      return;
+    }
+    const existingIndex=accounts.findIndex(account=>account.email===originalEmail);
+    if(originalEmail&&existingIndex<0){error.textContent="That demo account no longer exists.";return}
+    if(accounts.some((account,index)=>account.email===email&&index!==existingIndex)){
+      error.textContent="A demo account with that email already exists.";
+      return;
+    }
+    const existing=existingIndex>=0?accounts[existingIndex]:null;
+    if(existing&&existing.role==="Administrator"&&role!=="Administrator"&&accounts.filter(account=>account.role==="Administrator").length<=1){
+      error.textContent="Keep at least one administrator account.";
+      return;
+    }
+    const updated={name,email,password:password||(existing&&existing.password),role};
+    if(!updated.password){error.textContent="Enter a password for the new demo account.";return}
+    if(existing)accounts[existingIndex]=updated;else accounts.push(updated);
+    saveClassroomDemoAccounts(accounts);
+    closeDemoUserForm();
+    renderClassroomUsers();
+    showToast(existing?"Demo account updated.":"Demo account added.");
+  }catch(error){
+    document.getElementById("demoUserError").textContent="Unable to save demo accounts. Check this browser's storage and try again.";
+    console.error("Could not save classroom demo account:",error);
+  }
+});
 function navigate(page){
+  if(page==="users"&&!isClassroomAdmin()){
+    showToast("Only the Administrator demo account can manage local demo users.");
+    return;
+  }
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
   document.querySelectorAll("[data-page]").forEach(b=>{
     const active=b.dataset.page===page;
     b.classList.toggle("active",active);
     if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
   });
-  const names={dashboard:"Dashboard",plants:"Vegetable Management",irrigation:"Irrigation Control",history:"Watering History",reports:"Reports",settings:"Settings"};
+  const names={dashboard:"Dashboard",plants:"Vegetable Management",irrigation:"Irrigation Control",history:"Watering History",reports:"Reports",settings:"Settings",users:"Manage users"};
   document.getElementById("topTitle").textContent=names[page]||"Dashboard";
   if(page==="plants")renderPlants();
   if(page==="history")renderHistory();
   if(page==="reports")renderReports();
+  if(page==="users")renderClassroomUsers();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
